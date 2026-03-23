@@ -1,0 +1,8 @@
+issuer_id,issuer_name,legal_entity_id,issuer_role_type,issuer_category,rating_current,rating_watch_flag,spread_bucket,group_name,display_label,inserted_at,updated_at
+ISS_NORDBANK,NordBank AB,LE_NORDBANK,PrimaryIssuer,Bank,A-,True,Widening,Contoso Financial Holdings AB,NordBank AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+ISS_NCF,Nord Covered Funding AB,LE_NCF,FundingIssuer,CoveredBondIssuer,AA-,True,Wider,Contoso Financial Holdings AB,Nord Covered Funding AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+ISS_NORDTREASURY,NordTreasury AB,LE_NORDTREASURY,TreasuryIssuer,FundingEntity,A,False,Stable,Contoso Financial Holdings AB,NordTreasury AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+ISS_SVEABANK,SveaBank AB,LE_SVEABANK,PrimaryIssuer,Bank,A,False,Stable,SveaBank AB,SveaBank AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+ISS_NAF,Nordic Agency Funding AB,LE_NAF,AgencyIssuer,Agency,AA,False,Stable,Nordic Agency Funding AB,Nordic Agency Funding AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+ISS_SWEDISH_DEBT,Swedish National Debt Office,LE_SWEDISH_DEBT,SovereignIssuer,Government,AAA,False,FlightToQuality,Swedish National Debt Office,Swedish National Debt Office,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+ISS_NORDIC_CLEAR,Nordic Clear AB,LE_NORDIC_CLEAR,DerivativeIssuer,Infrastructure,AA,False,Stable,Nordic Clear AB,Nordic Clear AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

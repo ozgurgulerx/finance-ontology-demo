@@ -1,0 +1,4 @@
+counterparty_id,legal_entity_id,counterparty_name,counterparty_type,credit_tier,netting_set_id,wrong_way_risk_flag,display_label,inserted_at,updated_at
+CP_NORDIC_CLEAR,LE_NORDIC_CLEAR,Nordic Clear AB,CCP,Tier1,NETTING_MAIN_01,False,Nordic Clear AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+CP_SVEABANK,LE_SVEABANK,SveaBank AB,Bank,Tier1,NETTING_MAIN_02,False,SveaBank AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+CP_NORDBANK,LE_NORDBANK,NordBank AB,Bank,Tier2,NETTING_MAIN_03,True,NordBank AB,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

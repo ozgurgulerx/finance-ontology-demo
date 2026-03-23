@@ -1,0 +1,7 @@
+Which portfolios lost the most value after the NordBank shock compared with baseline?
+Why is Insurance_General_Account impacted even though it does not directly hold the shocked bond?
+Which portfolios need immediate review, what path caused the risk, and what action owner is responsible?
+Give me the CRO briefing for this shock.
+Give me the treasury briefing for this shock.
+Give me the PM briefing for this shock.
+Why is Agency_Liquidity_Buffer still safe?

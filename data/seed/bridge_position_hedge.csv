@@ -1,0 +1,4 @@
+position_hedge_relationship_id,position_snapshot_id,hedge_id,valuation_date,hedge_ratio,hedge_effectiveness_pct,stressed_hedge_effectiveness_pct,inserted_at,updated_at
+PHG_P2041,P2041_20260323,HEDGE_IRS_07,2026-03-23,0.55,0.78,0.42,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PHG_P4041,P4041_20260323,HEDGE_TRS_03,2026-03-23,0.4,0.72,0.5,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PHG_P4042,P4042_20260323,HEDGE_CDS_02,2026-03-23,0.45,0.7,0.38,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

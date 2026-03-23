@@ -1,0 +1,7 @@
+portfolio_id,portfolio_name,portfolio_type,desk_name,mandate_name,client_account_id,client_segment,base_currency_code,liquidity_bucket,limit_scope_id,display_label,inserted_at,updated_at
+PORT_NORDIC_INCOME_ALPHA,Nordic_Income_Alpha,FlagshipFund,Nordic Credit,Alpha Income,,Internal,SEK,Medium,LIM_ISSUER_CONCENTRATION_ALPHA,Nordic_Income_Alpha,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PORT_TREASURY_LIQUIDITY,Treasury_Liquidity,TreasuryBook,Group Treasury,Liquidity Buffer,,Internal,SEK,High,LIM_TREASURY_LIQUIDITY,Treasury_Liquidity,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PORT_INSURANCE_GENERAL_ACCOUNT,Insurance_General_Account,InsuranceBalanceSheet,Insurance ALM,General Account,,Internal,SEK,Medium,LIM_INSURANCE_STRESS,Insurance_General_Account,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PORT_CLIENT_MANDATE_SE_01,Client_Mandate_SE_01,ClientMandate,Nordic Solutions,SE Insurance Plus,CA_SE_01,Institutional,SEK,Medium,LIM_CLIENT_STRESS_LOSS,Client_Mandate_SE_01,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PORT_AGENCY_LIQUIDITY_BUFFER,Agency_Liquidity_Buffer,LiquidityControl,Liquidity Buffer,Agency Buffer,,Internal,SEK,High,LIM_SAFE_CONTROL_AGENCY,Agency_Liquidity_Buffer,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PORT_SOVEREIGN_SHORT_DURATION,Sovereign_Short_Duration,LiquidityControl,Sovereign Desk,Short Duration,,Internal,SEK,Very High,LIM_SAFE_CONTROL_SOVEREIGN,Sovereign_Short_Duration,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

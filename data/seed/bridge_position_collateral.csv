@@ -1,0 +1,4 @@
+position_collateral_relationship_id,position_snapshot_id,collateral_id,valuation_date,allocated_collateral_value_amount,allocated_collateral_value_graph,effective_haircut_pct,wrong_way_risk_flag,inserted_at,updated_at
+PCOL_P3041,P3041_20260323,COLL_C221,2026-03-23,18000000.0,18000000.0,0.08,True,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PCOL_P2042,P2042_20260323,COLL_AGENCY_01,2026-03-23,10000000.0,10000000.0,0.03,False,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+PCOL_P2041,P2041_20260323,COLL_GOV_01,2026-03-23,6000000.0,6000000.0,0.02,False,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

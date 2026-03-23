@@ -1,0 +1,4 @@
+benchmark_id,benchmark_name,benchmark_family,tenor_code,currency_code,region_name,display_label,inserted_at,updated_at
+BM_STIBOR_3M,STIBOR 3M,STIBOR,3M,SEK,Nordics,STIBOR 3M,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+BM_EURIBOR_3M,EURIBOR 3M,EURIBOR,3M,EUR,Europe,EURIBOR 3M,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+BM_SEK_GOVT_5Y,SEK Government Curve 5Y,GovernmentCurve,5Y,SEK,Sweden,SEK Government Curve 5Y,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

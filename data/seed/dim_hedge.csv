@@ -1,0 +1,4 @@
+hedge_id,hedge_name,hedge_type,hedge_instrument_id,hedge_counterparty_id,notional_amount,hedge_ratio_default,effectiveness_pct_default,stressed_effectiveness_pct_default,display_label,inserted_at,updated_at
+HEDGE_IRS_07,IRS_Hedge_07,InterestRateSwap,INST_IRS_STIBOR_PAYFIX_2030,CP_NORDIC_CLEAR,20000000.0,0.55,0.78,0.42,IRS_Hedge_07,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+HEDGE_CDS_02,CDS_Hedge_02,CreditDefaultSwap,INST_CDS_NORDBANK_5Y,CP_SVEABANK,10000000.0,0.45,0.7,0.38,CDS_Hedge_02,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+HEDGE_TRS_03,TRS_Hedge_03,TotalReturnSwap,INST_TRS_NORDIC_CREDIT_2029,CP_NORDIC_CLEAR,8000000.0,0.4,0.72,0.5,TRS_Hedge_03,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

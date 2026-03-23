@@ -1,0 +1,5 @@
+collateral_id,collateral_name,collateral_type,collateral_currency_code,collateral_instrument_id,haircut_pct,wrong_way_risk_flag,display_label,inserted_at,updated_at
+COLL_C221,NCF Covered Bond Pool C221,CoveredBondCollateral,SEK,INST_NCF_COVERED_2030,0.08,True,Collateral C221,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+COLL_GOV_01,Swedish Government Buffer,GovernmentBondCollateral,SEK,INST_SWED_GOV_2028,0.02,False,Government Buffer,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+COLL_AGENCY_01,Agency Funding Basket,AgencyCollateral,SEK,INST_NAF_FRN_2029,0.03,False,Agency Basket,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+COLL_CASH_01,Cash Margin SEK,Cash,SEK,,0.0,False,Cash Margin SEK,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

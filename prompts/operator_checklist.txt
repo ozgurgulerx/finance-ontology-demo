@@ -1,0 +1,11 @@
+Use the frozen demo IDs:
+- demo_run_id: demo_run_20260323_0900
+- data_version_id: data_v1_20260323
+
+Before live demo:
+- verify Lakehouse and Warehouse items exist
+- verify graph exports are loaded
+- verify the homepage shows Baseline, Shocked, Mitigated
+- verify Insurance_General_Account appears as the featured indirect path
+- verify the Foundry prompts reference the same scenario names
+- keep graph and Foundry screenshots ready as fallbacks

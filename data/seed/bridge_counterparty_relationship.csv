@@ -1,0 +1,3 @@
+counterparty_relationship_id,from_legal_entity_id,to_legal_entity_id,relationship_type,exposure_direction,netting_set_id,effective_from_ts,effective_to_ts,inserted_at,updated_at
+CPR_001,LE_NORDTREASURY,LE_NORDIC_CLEAR,HedgesWith,Outbound,NETTING_MAIN_01,2025-01-02T00:00:00Z,,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+CPR_002,LE_NORDBANK,LE_SVEABANK,CounterpartyTo,BiDirectional,NETTING_MAIN_02,2024-01-01T00:00:00Z,,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z

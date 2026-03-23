@@ -1,0 +1,3 @@
+corporate_event_id,event_name,event_type,event_timestamp,event_severity,rating_pre,rating_post,spread_change_bps,narrative_text,display_label,inserted_at,updated_at
+EVT_NORDBANK_RATING_WATCH,NordBank Rating Watch Negative,RatingWatch,2026-03-23T08:45:00Z,High,A-,BBB+,95.0,Credit committee escalates NordBank AB after funding spread deterioration.,NordBank rating watch,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
+EVT_NORDBANK_SPREAD_SHOCK,NordBank Spread Shock,SpreadWidening,2026-03-23T09:10:00Z,Critical,A-,BBB+,230.0,NordBank AB 2029 Senior FRN reprices sharply lower and triggers downstream review.,NordBank spread shock,2026-03-23T09:00:00Z,2026-03-23T09:00:00Z
