@@ -252,19 +252,45 @@ WHERE si.impacted_object_type = 'Portfolio'
 GO
 
 CREATE OR ALTER VIEW dbo.event_timeline_view AS
+WITH event_target_rollup AS (
+  SELECT
+    corporate_event_id,
+    COUNT(target_object_id) AS affected_target_count
+  FROM dbo.bridge_event_target
+  GROUP BY corporate_event_id
+),
+ranked_event_channels AS (
+  SELECT
+    corporate_event_id,
+    impact_channel,
+    ROW_NUMBER() OVER (
+      PARTITION BY corporate_event_id
+      ORDER BY CASE impact_channel
+        WHEN 'IssuerCredit' THEN 1
+        WHEN 'SpreadWidening' THEN 2
+        WHEN 'IssuerGroup' THEN 3
+        WHEN 'Pricing' THEN 4
+        ELSE 99
+      END,
+      impact_channel
+    ) AS channel_rank
+  FROM dbo.bridge_event_target
+)
 SELECT
   ce.corporate_event_id AS timeline_id,
   ce.event_timestamp AS timeline_ts,
   ce.event_name,
   ce.event_type,
   ce.event_severity,
-  et.target_object_type,
-  et.target_object_id,
-  et.impact_channel,
+  COALESCE(etr.affected_target_count, 0) AS affected_target_count,
+  rec.impact_channel AS primary_impact_channel,
   ce.narrative_text
 FROM dbo.dim_corporate_event ce
-LEFT JOIN dbo.bridge_event_target et
-  ON et.corporate_event_id = ce.corporate_event_id;
+LEFT JOIN event_target_rollup etr
+  ON etr.corporate_event_id = ce.corporate_event_id
+LEFT JOIN ranked_event_channels rec
+  ON rec.corporate_event_id = ce.corporate_event_id
+ AND rec.channel_rank = 1;
 
 GO
 
