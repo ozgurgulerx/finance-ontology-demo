@@ -1,3 +1,7 @@
+const engineConfig = require("./scenario-manifests.js");
+
+const DEFAULT_SCENARIO_ID = engineConfig.defaultScenarioId;
+
 const backendSurfaces = [
   {
     label: "Warehouse",
@@ -9,7 +13,7 @@ const backendSurfaces = [
     label: "Ontology",
     detail: "Live core shell",
     tone: "safe",
-    note: "Issuer-group and collateral traversal is aligned to the deployed ontology shell.",
+    note: "Structural traversal is aligned to the deployed ontology shell and financial graph substrate.",
   },
   {
     label: "Data Agent",
@@ -21,7 +25,7 @@ const backendSurfaces = [
     label: "Foundry",
     detail: "Live connection",
     tone: "safe",
-    note: "Foundry is grounded on the current Fabric Data Agent connection.",
+    note: "Foundry converts the grounded explanation into owner-ready action.",
   },
   {
     label: "Investigation API",
@@ -31,179 +35,140 @@ const backendSurfaces = [
   },
 ];
 
-const responseSections = [
-  {
-    title: "What changed",
-    body: "NordBank AB 2029 Senior FRN repriced down 19.3% and surfaced SEK 15.9M of stressed exposure across three portfolios in 25 minutes.",
-  },
-  {
-    title: "Why it propagated",
-    body: "The direct loss is obvious in Nordic_Income_Alpha and Client_Mandate_SE_01, but the hidden insurance case appears because ontology follows the issuer-group and collateral chain from NordBank AB into Insurance_General_Account.",
-  },
-  {
-    title: "Owner action now",
-    body: "Escalate Nordic_Income_Alpha to the CRO before the 09:30 committee, review Treasury_Liquidity collateral quality before 09:45, and keep Client_Mandate_SE_01 under PM action before the 10:00 mandate review.",
-  },
-];
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
 
-const investigationSteps = [
-  {
-    id: "detect-shock",
-    sequence: 1,
-    label: "Detect shock",
-    system: "Fabric Warehouse",
-    surface: "warehouse",
-    kind: "warehouse_query",
-    durationMs: 920,
-    tokensUsed: 0,
-    inputSummary: "Read the locked shocked scenario and homepage evidence views.",
-    outputSummary: "Hero metric resolves to SEK 15.9M and three portfolios move into review.",
-    queryText:
-      "SELECT hero_metric_text, hero_metric_amount FROM dbo.demo_metadata_view; SELECT TOP 3 portfolio_name, impact_amount FROM dbo.top_impacted_portfolios_view WHERE shock_scenario_id = 'SCN_SHOCKED' ORDER BY path_rank;",
-    resultPreview:
-      "Nordic_Income_Alpha, Treasury_Liquidity, and Insurance_General_Account are the first visible books in review.",
-    citations: ["dbo.demo_metadata_view", "dbo.top_impacted_portfolios_view"],
-    artifactRefs: ["SCN_SHOCKED", "demo_run_20260323_0900"],
-    graphFocus: "all",
-    activeNodes: [
-      "SCN_SHOCKED",
-      "INST_NORDBANK_FRN_2029",
-      "PORT_NORDIC_INCOME_ALPHA",
-      "PORT_TREASURY_LIQUIDITY",
-      "PORT_INSURANCE_GENERAL_ACCOUNT",
-    ],
-    activeEdges: [["SCN_SHOCKED", "INST_NORDBANK_FRN_2029"]],
-  },
-  {
-    id: "rank-direct-impact",
-    sequence: 2,
-    label: "Rank direct impact",
-    system: "Fabric Warehouse",
-    surface: "warehouse",
-    kind: "warehouse_query",
-    durationMs: 980,
-    tokensUsed: 0,
-    inputSummary: "Separate obvious direct holdings from non-obvious cases.",
-    outputSummary:
-      "Nordic_Income_Alpha and Client_Mandate_SE_01 are direct bond paths. Insurance_General_Account still lacks a direct holding explanation.",
-    queryText:
-      "SELECT portfolio_name, impact_channel, impact_amount FROM dbo.top_impacted_portfolios_view WHERE shock_scenario_id = 'SCN_SHOCKED' ORDER BY path_rank; SELECT * FROM dbo.direct_vs_indirect_impact_view WHERE shock_scenario_id = 'SCN_SHOCKED';",
-    resultPreview:
-      "The direct NordBank FRN books are intuitive. The insurance case is still unexplained by table-only logic.",
-    citations: ["dbo.top_impacted_portfolios_view", "dbo.direct_vs_indirect_impact_view"],
-    artifactRefs: ["INST_NORDBANK_FRN_2029", "PORT_CLIENT_MANDATE_SE_01"],
-    graphFocus: "direct",
-    activeNodes: [
-      "SCN_SHOCKED",
-      "INST_NORDBANK_FRN_2029",
-      "PORT_NORDIC_INCOME_ALPHA",
-      "PORT_CLIENT_MANDATE_SE_01",
-    ],
-    activeEdges: [
-      ["SCN_SHOCKED", "INST_NORDBANK_FRN_2029"],
-      ["INST_NORDBANK_FRN_2029", "PORT_NORDIC_INCOME_ALPHA"],
-      ["INST_NORDBANK_FRN_2029", "PORT_CLIENT_MANDATE_SE_01"],
-    ],
-  },
-  {
-    id: "traverse-issuer-group",
-    sequence: 3,
-    label: "Traverse issuer-group path",
-    system: "Fabric Ontology",
-    surface: "ontology",
-    kind: "ontology_traversal",
-    durationMs: 1120,
-    tokensUsed: 0,
-    inputSummary:
-      "Start from NordBank AB and follow the issuer-group and issuance chain toward the collateral path.",
-    outputSummary:
-      "Ontology resolves NordBank AB -> Nord Covered Funding AB -> NCF Covered Bond 2030 as the hidden structural route.",
-    queryText:
-      "Traverse CONTROLS / ISSUER_ROLE_OF / ISSUES relationships from ISS_NORDBANK toward the collateral-linked issued instrument.",
-    resultPreview:
-      "The hidden path becomes intelligible only once the covered-funding vehicle is traversed.",
-    citations: ["CONTROLS", "ISSUES", "COLLATERAL_INSTRUMENT"],
-    artifactRefs: ["ISS_NORDBANK", "ISS_NCF", "INST_NCF_COVERED_2030"],
-    graphFocus: "indirect",
-    activeNodes: ["ISS_NORDBANK", "ISS_NCF", "INST_NCF_COVERED_2030"],
-    activeEdges: [
-      ["ISS_NORDBANK", "ISS_NCF"],
-      ["ISS_NCF", "INST_NCF_COVERED_2030"],
-    ],
-  },
-  {
-    id: "explain-indirect-impact",
-    sequence: 4,
-    label: "Explain indirect impact",
-    system: "Fabric Data Agent",
-    surface: "data_agent",
-    kind: "data_agent_call",
-    durationMs: 1310,
-    tokensUsed: 612,
-    inputSummary:
-      "Use ontology-grounded relationships and warehouse facts to explain why Insurance_General_Account is in review.",
-    outputSummary:
-      "Insurance_General_Account is impacted through Collateral C221 and the issuer-group path, not through a direct bond holding.",
-    promptText:
-      "For the NordBank AB 2029 Senior FRN shock on 2026-03-23, explain specifically why Insurance_General_Account is impacted even though it does not directly hold the shocked bond. Use only grounded Fabric evidence from the current run. Name the exact path NordBank AB -> Nord Covered Funding AB -> NCF Covered Bond 2030 -> Collateral C221 -> Insurance_General_Account, and answer in three short sections: What changed, Path found, Why it matters.",
-    resultPreview:
-      "The agent grounds the explanation on the collateral dependency and links it back to the shocked issuer family.",
-    citations: [
-      "aiskills/2b72d096-2dda-4686-aa79-f71aeacb5c16",
-      "Insurance_General_Account",
-      "Collateral C221",
-    ],
-    artifactRefs: ["COLL_C221", "PORT_INSURANCE_GENERAL_ACCOUNT"],
-    graphFocus: "indirect",
-    activeNodes: [
-      "ISS_NORDBANK",
-      "ISS_NCF",
-      "INST_NCF_COVERED_2030",
-      "COLL_C221",
-      "PORT_INSURANCE_GENERAL_ACCOUNT",
-    ],
-    activeEdges: [
-      ["ISS_NORDBANK", "ISS_NCF"],
-      ["ISS_NCF", "INST_NCF_COVERED_2030"],
-      ["INST_NCF_COVERED_2030", "COLL_C221"],
-      ["COLL_C221", "PORT_INSURANCE_GENERAL_ACCOUNT"],
-    ],
-  },
-  {
-    id: "raise-owner-alarm",
-    sequence: 5,
-    label: "Raise owner alarm",
-    system: "Foundry + Action Queue",
-    surface: "foundry",
-    kind: "foundry_call",
-    durationMs: 1180,
-    tokensUsed: 428,
-    inputSummary:
-      "Turn the grounded explanation into a role-based briefing and owner-ready escalation.",
-    outputSummary:
-      "The incident resolves into CRO, Treasury, and PM lanes with the insurance case as the signature indirect escalation proof.",
-    promptText:
-      "Give me the CRO briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.",
-    resultPreview:
-      "Foundry returns a briefing that mirrors the control-room logic and raises the CRO call.",
-    citations: ["fabric_dataagent_5bb8a1", "Credit Shock Copilot"],
-    artifactRefs: ["PORT_NORDIC_INCOME_ALPHA", "PORT_TREASURY_LIQUIDITY", "PORT_INSURANCE_GENERAL_ACCOUNT"],
-    graphFocus: "indirect",
-    activeNodes: [
-      "PORT_NORDIC_INCOME_ALPHA",
-      "PORT_TREASURY_LIQUIDITY",
-      "PORT_INSURANCE_GENERAL_ACCOUNT",
-    ],
-    activeEdges: [
-      ["COLL_C221", "PORT_INSURANCE_GENERAL_ACCOUNT"],
-      ["INST_NORDBANK_FRN_2029", "PORT_NORDIC_INCOME_ALPHA"],
-      ["BM_STIBOR_3M", "PORT_TREASURY_LIQUIDITY"],
-    ],
-  },
-];
+function enrichStep(step) {
+  const enriched = { ...step };
+  const kind = String(enriched.kind || "");
 
-function createPendingSteps() {
-  return investigationSteps.map((step) => ({
+  if (!enriched.selectedSources) {
+    if (kind === "warehouse_query") enriched.selectedSources = ["warehouse"];
+    else if (kind === "ontology_traversal") enriched.selectedSources = ["ontology"];
+    else if (kind === "data_agent_call") enriched.selectedSources = ["warehouse", "ontology"];
+    else if (kind === "foundry_call" || kind === "action_emit") {
+      enriched.selectedSources = ["warehouse", "ontology", "data_agent"];
+    } else {
+      enriched.selectedSources = [];
+    }
+  }
+
+  if (!enriched.toolRoute) {
+    if (kind === "warehouse_query") enriched.toolRoute = "sql_view_resolution";
+    else if (kind === "ontology_traversal") enriched.toolRoute = "ontology_relationship_traversal";
+    else if (kind === "data_agent_call") enriched.toolRoute = "fabric_data_agent_grounded_explanation";
+    else if (kind === "foundry_call" || kind === "action_emit") {
+      enriched.toolRoute = "foundry_owner_brief";
+    } else {
+      enriched.toolRoute = "runtime_stage";
+    }
+  }
+
+  if (!enriched.validationStatus) {
+    if (kind === "warehouse_query") enriched.validationStatus = "warehouse_views_validated";
+    else if (kind === "ontology_traversal") enriched.validationStatus = "ontology_path_validated";
+    else if (kind === "data_agent_call") enriched.validationStatus = "grounded_fabric_sources";
+    else if (kind === "foundry_call" || kind === "action_emit") {
+      enriched.validationStatus = "role_brief_generated";
+    } else {
+      enriched.validationStatus = "prepared";
+    }
+  }
+
+  if (!enriched.confidenceNote) {
+    if (kind === "warehouse_query") {
+      enriched.confidenceNote =
+        "Deterministic warehouse views back the ranking and decomposition output.";
+    } else if (kind === "ontology_traversal") {
+      enriched.confidenceNote =
+        "Traversal is grounded on the deployed ontology shell and constrained relationship types.";
+    } else if (kind === "data_agent_call") {
+      enriched.confidenceNote =
+        "Explanation is grounded on Fabric Warehouse and ontology sources, not free-form generation.";
+    } else if (kind === "foundry_call" || kind === "action_emit") {
+      enriched.confidenceNote =
+        "Owner action is derived from the grounded scenario evidence and structured briefing template.";
+    }
+  }
+
+  if (!enriched.workflowNode) {
+    if (kind === "data_agent_call") enriched.workflowNode = "grounded_explanation";
+    else if (kind === "foundry_call" || kind === "action_emit") {
+      enriched.workflowNode = "owner_action_brief";
+    } else if (kind === "ontology_traversal") enriched.workflowNode = "hidden_path_traversal";
+    else enriched.workflowNode = "warehouse_ranking";
+  }
+
+  if (
+    (kind === "data_agent_call" || kind === "foundry_call" || kind === "action_emit") &&
+    !enriched.llmFramework
+  ) {
+    enriched.llmFramework = "microsoft_agent_framework_pattern";
+  }
+
+  return enriched;
+}
+
+function getScenarioManifest(scenarioId = DEFAULT_SCENARIO_ID) {
+  return engineConfig.scenarios[scenarioId] || engineConfig.scenarios[DEFAULT_SCENARIO_ID];
+}
+
+function getScenarioCatalog() {
+  return engineConfig.scenarioOrder
+    .map((scenarioId) => {
+      const scenario = engineConfig.scenarios[scenarioId];
+      if (!scenario) return null;
+      return {
+        scenario_id: scenario.scenario_id,
+        scenario_label: scenario.scenario_label,
+        scenario_family: scenario.scenario_family,
+        scenario_kind: scenario.scenario_kind,
+        capability_status: scenario.capability_status,
+        business_meaning: scenario.business_meaning,
+        catalog_summary: scenario.catalog_summary,
+        supported_overlays: scenario.supported_overlays || [],
+        supported_lenses: scenario.supported_lenses || [],
+        supported_state_variants: scenario.supported_state_variants || [],
+        live_capability: scenario.live_capability || "snapshot_preview",
+        shock_magnitude: scenario.shock_magnitude,
+        seed_entity: scenario.seed_entity,
+        seed_instrument: scenario.seed_instrument,
+        shock_type: scenario.shock_type,
+        currency: scenario.currency,
+        explanation_prompt_template: scenario.explanation_prompt_template,
+        owner_action_template: scenario.owner_action_template,
+        graph_focus_states: scenario.graph_focus_states || [],
+        supported_commands: scenario.supported_commands || [],
+        default_command: scenario.default_command,
+      };
+    })
+    .filter(Boolean);
+}
+
+function getSupportedCommands(scenarioId = DEFAULT_SCENARIO_ID) {
+  return clone(getScenarioManifest(scenarioId).supported_commands || []);
+}
+
+function getDefaultCommand(scenarioId = DEFAULT_SCENARIO_ID) {
+  const manifest = getScenarioManifest(scenarioId);
+  return manifest.default_command || manifest.supported_commands?.[0] || "Run investigation";
+}
+
+function getResponseSections(scenarioId = DEFAULT_SCENARIO_ID) {
+  return clone(getScenarioManifest(scenarioId).response_sections || []);
+}
+
+function getIntermediateResponseSections(scenarioId = DEFAULT_SCENARIO_ID) {
+  return clone(getScenarioManifest(scenarioId).intermediate_response_sections || []);
+}
+
+function getInvestigationSteps(scenarioId = DEFAULT_SCENARIO_ID) {
+  return clone(getScenarioManifest(scenarioId).investigation_steps || []).map(enrichStep);
+}
+
+function createPendingSteps(scenarioId = DEFAULT_SCENARIO_ID) {
+  return getInvestigationSteps(scenarioId).map((step) => ({
     ...step,
     status: "pending",
     startedAt: null,
@@ -212,8 +177,15 @@ function createPendingSteps() {
 }
 
 module.exports = {
+  DEFAULT_SCENARIO_ID,
   backendSurfaces,
-  investigationSteps,
-  responseSections,
+  engineConfig,
+  getScenarioManifest,
+  getScenarioCatalog,
+  getSupportedCommands,
+  getDefaultCommand,
+  getResponseSections,
+  getIntermediateResponseSections,
+  getInvestigationSteps,
   createPendingSteps,
 };

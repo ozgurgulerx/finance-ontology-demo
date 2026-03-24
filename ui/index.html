@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NordBank Shock Control Room</title>
+    <title>Financial Scenario Propagation Engine</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -42,6 +42,7 @@
             </div>
 
             <div class="command-actions-row">
+              <button class="command-button" id="openCatalogButton">Scenario Catalog</button>
               <button class="command-button" id="replayInvestigationButton">Replay</button>
               <button class="command-button" id="resetInvestigationButton">Reset to Baseline</button>
             </div>
@@ -51,7 +52,9 @@
         </div>
       </header>
 
-      <div class="workspace-grid">
+      <section class="catalog-stage panel" id="catalogStage"></section>
+
+      <div class="workspace-grid" id="workspaceGrid">
         <aside class="trace-frame" id="traceFrame">
           <div class="trace-frame-shell">
             <div class="trace-frame-header">
@@ -125,6 +128,7 @@
       </div>
     </div>
 
+    <script src="./scenario-manifests.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

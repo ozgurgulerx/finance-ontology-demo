@@ -1,4 +1,4 @@
-const demoData = {
+let demoData = {
   meta: {
     workspace: "bank-ontology-demo",
     demoRunId: "demo_run_20260323_0900",
@@ -664,6 +664,552 @@ const demoData = {
   ],
 };
 
+const engineConfig = window.scenarioEngineConfig || {
+  product: {
+    label: "Financial Scenario Propagation Engine",
+    heroLine: "Run a market event. Trace the blast radius. Explain the hidden path. Trigger owner action.",
+  },
+  defaultScenarioId: "nordbank_credit_shock",
+  scenarioOrder: ["nordbank_credit_shock"],
+  scenarios: {},
+  taxonomy: {
+    overlays: [],
+    lenses: [],
+    stateVariants: [],
+  },
+};
+
+const scenarioManifests = engineConfig.scenarios || {};
+
+function deepCloneData(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function getScenarioManifestById(scenarioId) {
+  return scenarioManifests[scenarioId] || scenarioManifests[engineConfig.defaultScenarioId] || null;
+}
+
+function buildPromptSetFromManifest(scenarioId, fallbackPrompts) {
+  const manifest = getScenarioManifestById(scenarioId);
+  return deepCloneData(manifest?.prompts?.length ? manifest.prompts : fallbackPrompts);
+}
+
+function buildInvestigationStepsFromManifest(scenarioId, fallbackSteps) {
+  const manifest = getScenarioManifestById(scenarioId);
+  if (!manifest?.investigation_steps?.length) {
+    return deepCloneData(fallbackSteps);
+  }
+  return manifest.investigation_steps.map((step) => ({
+    ...deepCloneData(step),
+    title: step.title || step.label,
+  }));
+}
+
+function createStiborScenarioData(baseContent) {
+  const content = deepCloneData(baseContent);
+  content.meta.headline = "STIBOR 3M up 85 bps";
+  content.meta.incidentWindow = "09:00 treasury and funding review";
+  content.meta.scenarioLabel = "STIBOR Repricing Shock";
+  content.meta.positioning = "Scenario propagation engine";
+  content.states = {
+    baseline: {
+      label: "Baseline",
+      color: "#546f82",
+      heroMetric: "Benchmark-sensitive books remain inside treasury tolerance before the fixing surprise",
+      heroMetricAmount: 0,
+      impactedCount: 0,
+      breachCount: 0,
+      directImpact: 0,
+      indirectImpact: 0,
+      priceText: "Normal curve state",
+      spreadText: "STIBOR 3M stable",
+      mitigationText: "Reference state before benchmark repricing starts.",
+      graphCaption: "The benchmark-linked path stays latent until the STIBOR move activates treasury sensitivity.",
+      topPortfolios: [],
+      actions: [],
+    },
+    shocked: {
+      label: "Shocked",
+      color: "#b67a22",
+      heroMetric: "SEK 9.4M funding-sensitive exposure surfaced across 3 books in 18 minutes",
+      heroMetricAmount: 9418000,
+      impactedCount: 3,
+      breachCount: 2,
+      directImpact: 6124000,
+      indirectImpact: 3294000,
+      priceText: "Curve shock +85 bps",
+      spreadText: "Treasury repricing live",
+      mitigationText: "Treasury_Liquidity becomes the first operating book while the hedge leg weakens.",
+      graphCaption: "The treasury path is the primary storyline: benchmark move, weaker hedge, and owner action.",
+      topPortfolios: [
+        {
+          name: "Treasury_Liquidity",
+          amount: 5416000,
+          pct: 7.2,
+          channel: "BenchmarkAndHedge",
+          limit: "Treasury liquidity review trigger",
+        },
+        {
+          name: "Client_Mandate_SE_01",
+          amount: 2149000,
+          pct: 5.8,
+          channel: "DirectAndHedged",
+          limit: "Mandate funding sensitivity watch",
+        },
+        {
+          name: "Nordic_Income_Alpha",
+          amount: 1887000,
+          pct: 3.9,
+          channel: "DirectHolding",
+          limit: "Secondary benchmark repricing watch",
+        },
+      ],
+      actions: [
+        {
+          owner: "Treasury",
+          portfolio: "Treasury_Liquidity",
+          due: "Before 09:30 funding review",
+          urgency: "High",
+          consequence: "Benchmark-linked liquidity optics remain outside preferred tolerance",
+          action: "Treasury to validate hedge cover and liquidity buffer tolerance",
+        },
+        {
+          owner: "CRO",
+          portfolio: "Treasury_Liquidity",
+          due: "Before 09:45 escalation",
+          urgency: "Medium",
+          consequence: "Residual treasury sensitivity remains visible to risk governance",
+          action: "CRO to review residual benchmark-linked exposure after treasury recheck",
+        },
+      ],
+    },
+    mitigated: {
+      label: "Mitigated",
+      color: "#197a60",
+      heroMetric: "SEK 7.8M funding-sensitive exposure remains after hedge and buffer support",
+      heroMetricAmount: 7812000,
+      impactedCount: 2,
+      breachCount: 1,
+      directImpact: 5342000,
+      indirectImpact: 2470000,
+      priceText: "Curve shock +85 bps",
+      spreadText: "Treasury repricing contained",
+      mitigationText: "Treasury remains visible but the hedge stack removes the formal second breach.",
+      graphCaption: "The same benchmark path remains active, but the treasury lane is materially softer after mitigation.",
+      topPortfolios: [
+        {
+          name: "Treasury_Liquidity",
+          amount: 4284000,
+          pct: 5.7,
+          channel: "BenchmarkAndHedge",
+          limit: "Review only after mitigation",
+        },
+        {
+          name: "Client_Mandate_SE_01",
+          amount: 1811000,
+          pct: 4.8,
+          channel: "DirectAndHedged",
+          limit: "Mandate watch remains",
+        },
+      ],
+      actions: [
+        {
+          owner: "Treasury",
+          portfolio: "Treasury_Liquidity",
+          due: "Before 09:45 treasury closeout",
+          urgency: "Medium",
+          consequence: "Residual treasury sensitivity remains above internal watch level",
+          action: "Treasury to keep Treasury_Liquidity under active watch until the fixing normalizes",
+        },
+      ],
+    },
+  };
+  content.safeControls = [
+    {
+      name: "Sovereign_Short_Duration",
+      amount: 0,
+      explanation: "The sovereign buffer remains insulated from the benchmark-linked treasury path.",
+    },
+    {
+      name: "Insurance_General_Account",
+      amount: 0,
+      explanation: "The insurance book is not the signature path in this scenario; the engine keeps it visibly outside review.",
+    },
+  ];
+  content.featuredPath = [
+    {
+      label: "STIBOR 3M",
+      meaning: "The market event begins as a benchmark and funding repricing shock.",
+    },
+    {
+      label: "Treasury_Liquidity",
+      meaning: "Treasury books tied to benchmark-sensitive assets reprice first.",
+    },
+    {
+      label: "IRS_Hedge_07",
+      meaning: "The hedge leg softens the outcome, but stressed effectiveness leaves residual exposure.",
+    },
+    {
+      label: "Treasury action lane",
+      meaning: "The engine resolves the scenario into a treasury-owned operating response.",
+    },
+  ];
+  content.timeline = [
+    {
+      time: "2026-03-23T08:55:00Z",
+      title: "STIBOR fixing surprise",
+      severity: "High",
+      channel: "Benchmark",
+    },
+    {
+      time: "2026-03-23T09:08:00Z",
+      title: "Treasury repricing accelerates",
+      severity: "Critical",
+      channel: "Funding",
+    },
+  ];
+  content.decompositionByState = {
+    baseline: [],
+    shocked: [
+      {
+        portfolio: "Treasury_Liquidity",
+        gross: 75285000,
+        benchmark: 2284000,
+        hedge: 612000,
+        collateral: 0,
+        stressed: 5416000,
+        note: "Benchmark repricing dominates; weaker hedge performance turns it into the primary book.",
+      },
+      {
+        portfolio: "Client_Mandate_SE_01",
+        gross: 30110000,
+        benchmark: 961000,
+        hedge: 303000,
+        collateral: 0,
+        stressed: 2149000,
+        note: "The mandate remains smaller but visibly benchmark-sensitive.",
+      },
+    ],
+    mitigated: [
+      {
+        portfolio: "Treasury_Liquidity",
+        gross: 75285000,
+        benchmark: 1961000,
+        hedge: 924000,
+        collateral: 0,
+        stressed: 4284000,
+        note: "Treasury remains the main operating book, but stronger hedge support removes the extra breach.",
+      },
+      {
+        portfolio: "Client_Mandate_SE_01",
+        gross: 30110000,
+        benchmark: 781000,
+        hedge: 418000,
+        collateral: 0,
+        stressed: 1811000,
+        note: "The client mandate stays visible, but it no longer competes with treasury for first attention.",
+      },
+    ],
+  };
+  content.investigation = {
+    launch: {
+      title: "Run a benchmark repricing investigation, not a treasury dashboard tour",
+      body:
+        "This scenario reuses the engine pipeline: detect the curve shock, rank the treasury books, traverse the benchmark path, and return the owner action.",
+      beats: [
+        {
+          title: "Detect the repricing",
+          body: "STIBOR 3M jumps and opens a funding-sensitive incident.",
+        },
+        {
+          title: "Rank the treasury books",
+          body: "Warehouse surfaces Treasury_Liquidity as the first operating consequence.",
+        },
+        {
+          title: "Traverse the benchmark path",
+          body: "Ontology keeps the benchmark and hedge chain explicit so the treasury story stays causal.",
+        },
+        {
+          title: "Return the owner call",
+          body: "The Data Agent and Foundry condense the path into a treasury-first action lane.",
+        },
+      ],
+    },
+    steps: buildInvestigationStepsFromManifest("stibor_repricing_shock", baseContent.investigation.steps),
+  };
+  content.prompts = buildPromptSetFromManifest("stibor_repricing_shock", baseContent.prompts);
+  content.graph.nodes[0].label = "STIBOR Shock";
+  content.graph.nodes[0].metrics = {
+    baseline: "Normal fixing",
+    shocked: "SEK 9.4M surfaced",
+    mitigated: "SEK 7.8M remains",
+  };
+  content.graph.nodes[3].spotlight = true;
+  content.graph.nodes[3].metrics = {
+    baseline: "Normal fixing",
+    shocked: "+85 bps shock",
+    mitigated: "+85 bps shock",
+  };
+  content.graph.nodes[4].spotlight = true;
+  content.graph.nodes[4].metrics = {
+    baseline: "78% effectiveness",
+    shocked: "55% stressed effectiveness",
+    mitigated: "67% stressed effectiveness",
+  };
+  content.graph.nodes[7].spotlight = true;
+  content.graph.nodes[7].metrics = {
+    baseline: "No stress",
+    shocked: "SEK 5.4M stressed",
+    mitigated: "SEK 4.3M stressed",
+  };
+  content.graph.nodes[10].spotlight = false;
+  return content;
+}
+
+function createCollateralScenarioData(baseContent) {
+  const content = deepCloneData(baseContent);
+  content.meta.headline = "Collateral C221 down 14%";
+  content.meta.incidentWindow = "09:10 collateral quality review";
+  content.meta.scenarioLabel = "Collateral Impairment / Wrong-Way Risk";
+  content.states.shocked.heroMetric =
+    "SEK 6.8M collateral-led exposure surfaced across 2 books as wrong-way risk activated";
+  content.states.shocked.heroMetricAmount = 6800000;
+  content.states.shocked.directImpact = 2410000;
+  content.states.shocked.indirectImpact = 4390000;
+  content.states.shocked.impactedCount = 2;
+  content.states.shocked.breachCount = 2;
+  content.states.shocked.priceText = "-14% collateral value";
+  content.states.shocked.spreadText = "Wrong-way risk active";
+  content.states.shocked.mitigationText =
+    "The indirect collateral chain dominates the story and pushes insurance into review.";
+  content.states.shocked.topPortfolios = [
+    {
+      name: "Insurance_General_Account",
+      amount: 4390000,
+      pct: 8.7,
+      channel: "IssuerGroupCollateral",
+      limit: "Insurance collateral quality review",
+    },
+    {
+      name: "Treasury_Liquidity",
+      amount: 2410000,
+      pct: 3.2,
+      channel: "BenchmarkAndHedge",
+      limit: "Collateral review trigger",
+    },
+  ];
+  content.states.shocked.actions = [
+    {
+      owner: "Treasury",
+      portfolio: "Insurance_General_Account",
+      due: "Within 30 minutes",
+      urgency: "High",
+      consequence: "Wrong-way risk remains hidden if collateral quality is not rechecked",
+      action: "Treasury to validate collateral quality and haircut assumptions immediately",
+    },
+  ];
+  content.states.mitigated.heroMetric =
+    "SEK 4.1M collateral-led exposure remains after haircut and support adjustments";
+  content.states.mitigated.heroMetricAmount = 4100000;
+  content.states.mitigated.directImpact = 1730000;
+  content.states.mitigated.indirectImpact = 2370000;
+  content.states.mitigated.impactedCount = 2;
+  content.states.mitigated.breachCount = 1;
+  content.states.mitigated.priceText = "-7% collateral value";
+  content.states.mitigated.spreadText = "Wrong-way risk contained";
+  content.states.mitigated.mitigationText =
+    "The same path remains, but the collateral leg is materially softer after mitigation.";
+  content.states.mitigated.topPortfolios = [
+    {
+      name: "Insurance_General_Account",
+      amount: 2370000,
+      pct: 4.7,
+      channel: "IssuerGroupCollateral",
+      limit: "Residual indirect risk remains",
+    },
+    {
+      name: "Treasury_Liquidity",
+      amount: 1730000,
+      pct: 2.2,
+      channel: "BenchmarkAndHedge",
+      limit: "Review only",
+    },
+  ];
+  content.states.mitigated.actions = [
+    {
+      owner: "Treasury",
+      portfolio: "Insurance_General_Account",
+      due: "Before 10:00 collateral closeout",
+      urgency: "Medium",
+      consequence: "Residual collateral weakness persists in the insurance lane",
+      action: "Treasury to monitor residual collateral stress and keep CRO informed",
+    },
+  ];
+  content.investigation.launch.title = "Run a collateral and wrong-way risk investigation";
+  content.investigation.launch.body =
+    "This preview scenario keeps the same engine pipeline but shifts the signature moment to collateral deterioration and wrong-way risk.";
+  content.investigation.launch.beats = [
+    {
+      title: "Detect collateral deterioration",
+      body: "Collateral C221 loses value and activates wrong-way risk.",
+    },
+    {
+      title: "Rank affected books",
+      body: "The insurance lane becomes the first indirect operating consequence.",
+    },
+    {
+      title: "Traverse the collateral chain",
+      body: "Ontology keeps the covered-bond and collateral route explicit.",
+    },
+    {
+      title: "Return a collateral action lane",
+      body: "Treasury and CRO receive a preview owner brief once the path is confirmed.",
+    },
+  ];
+  content.investigation.steps = [];
+  content.prompts = [
+    {
+      id: "preview",
+      label: "Preview path",
+      prompt: "Explain how collateral deterioration activates wrong-way risk in the insurance book.",
+    },
+  ];
+  return content;
+}
+
+function createHedgeScenarioData(baseContent) {
+  const content = deepCloneData(baseContent);
+  content.meta.headline = "IRS_Hedge_07 effectiveness down from 78% to 42%";
+  content.meta.incidentWindow = "09:05 hedge effectiveness review";
+  content.meta.scenarioLabel = "Hedge Deterioration";
+  content.states.shocked.heroMetric =
+    "SEK 7.1M residual exposure surfaced as stressed hedge protection weakened";
+  content.states.shocked.heroMetricAmount = 7100000;
+  content.states.shocked.directImpact = 3820000;
+  content.states.shocked.indirectImpact = 3280000;
+  content.states.shocked.impactedCount = 2;
+  content.states.shocked.breachCount = 2;
+  content.states.shocked.priceText = "42% stressed effectiveness";
+  content.states.shocked.spreadText = "Protection weakened";
+  content.states.shocked.mitigationText =
+    "The shock is not the event here. The failed protection is.";
+  content.states.shocked.topPortfolios = [
+    {
+      name: "Treasury_Liquidity",
+      amount: 4180000,
+      pct: 5.5,
+      channel: "BenchmarkAndHedge",
+      limit: "Treasury hedge failure review",
+    },
+    {
+      name: "Client_Mandate_SE_01",
+      amount: 2920000,
+      pct: 4.6,
+      channel: "DirectAndHedged",
+      limit: "PM hedge review",
+    },
+  ];
+  content.states.shocked.actions = [
+    {
+      owner: "Treasury",
+      portfolio: "Treasury_Liquidity",
+      due: "Before 09:40 hedge review",
+      urgency: "High",
+      consequence: "Residual treasury exposure remains above tolerance if hedge failure persists",
+      action: "Treasury to confirm why protection weakened and whether the hedge stack must be repaired",
+    },
+  ];
+  content.states.mitigated.heroMetric =
+    "SEK 5.2M residual exposure remains after hedge support improves";
+  content.states.mitigated.heroMetricAmount = 5200000;
+  content.states.mitigated.directImpact = 3010000;
+  content.states.mitigated.indirectImpact = 2190000;
+  content.states.mitigated.impactedCount = 2;
+  content.states.mitigated.breachCount = 1;
+  content.states.mitigated.priceText = "61% stressed effectiveness";
+  content.states.mitigated.spreadText = "Protection partially restored";
+  content.states.mitigated.mitigationText =
+    "The same positions remain visible, but the hedge lane is no longer the dominant operational concern.";
+  content.states.mitigated.topPortfolios = [
+    {
+      name: "Treasury_Liquidity",
+      amount: 3120000,
+      pct: 4.1,
+      channel: "BenchmarkAndHedge",
+      limit: "Review only after mitigation",
+    },
+    {
+      name: "Client_Mandate_SE_01",
+      amount: 2080000,
+      pct: 3.3,
+      channel: "DirectAndHedged",
+      limit: "PM watch remains",
+    },
+  ];
+  content.states.mitigated.actions = [
+    {
+      owner: "Treasury",
+      portfolio: "Treasury_Liquidity",
+      due: "Before 10:00 hedge closeout",
+      urgency: "Medium",
+      consequence: "Residual hedge weakness remains visible to treasury",
+      action: "Treasury to keep the hedge lane on watch until effectiveness normalizes",
+    },
+  ];
+  content.investigation.launch.title = "Run a hedge deterioration investigation";
+  content.investigation.launch.body =
+    "This preview scenario compares baseline protection, stressed hedge failure, and mitigated residual exposure on the same graph substrate.";
+  content.investigation.launch.beats = [
+    {
+      title: "Detect weaker protection",
+      body: "IRS_Hedge_07 effectiveness falls and residual exposure rises.",
+    },
+    {
+      title: "Rank affected lanes",
+      body: "Treasury_Liquidity and the client mandate become the operating focus.",
+    },
+    {
+      title: "Keep the hedge path explicit",
+      body: "The graph remains stable while the hedge leg becomes the highlighted explanation surface.",
+    },
+    {
+      title: "Return a hedge-repair brief",
+      body: "Treasury receives a preview owner lane for the weakened protection story.",
+    },
+  ];
+  content.investigation.steps = [];
+  content.prompts = [
+    {
+      id: "preview",
+      label: "Preview path",
+      prompt: "Explain how weaker hedge effectiveness changes the blast radius in Treasury_Liquidity.",
+    },
+  ];
+  return content;
+}
+
+const scenarioRuntimeData = {
+  nordbank_credit_shock: deepCloneData(demoData),
+  stibor_repricing_shock: createStiborScenarioData(demoData),
+  collateral_impairment_wrong_way_risk: createCollateralScenarioData(demoData),
+  hedge_deterioration: createHedgeScenarioData(demoData),
+};
+
+scenarioRuntimeData.nordbank_credit_shock.prompts = buildPromptSetFromManifest(
+  "nordbank_credit_shock",
+  scenarioRuntimeData.nordbank_credit_shock.prompts,
+);
+scenarioRuntimeData.nordbank_credit_shock.investigation.steps = buildInvestigationStepsFromManifest(
+  "nordbank_credit_shock",
+  scenarioRuntimeData.nordbank_credit_shock.investigation.steps,
+);
+scenarioRuntimeData.nordbank_credit_shock.meta.scenarioLabel = "NordBank Credit Shock";
+scenarioRuntimeData.nordbank_credit_shock.meta.positioning = "Financial Scenario Propagation Engine";
+
+let selectedScenarioId = engineConfig.defaultScenarioId || "nordbank_credit_shock";
+let currentView = "catalog";
+demoData = scenarioRuntimeData[selectedScenarioId] || scenarioRuntimeData.nordbank_credit_shock;
+
 const roleColors = {
   baseline: "#546f82",
   shocked: "#b53929",
@@ -730,6 +1276,60 @@ let traceCollapsed = false;
 let controlsBound = false;
 let localInvestigationStartedAt = null;
 let localInvestigationCompletedAt = null;
+
+function getSelectedScenarioManifest() {
+  return getScenarioManifestById(selectedScenarioId);
+}
+
+function getScenarioCatalogItems() {
+  return (engineConfig.scenarioOrder || Object.keys(scenarioRuntimeData))
+    .map((scenarioId) => {
+      const manifest = getScenarioManifestById(scenarioId);
+      if (!manifest) return null;
+      return {
+        id: scenarioId,
+        label: manifest.scenario_label,
+        family: manifest.scenario_family,
+        kind: manifest.scenario_kind,
+        capabilityStatus: manifest.capability_status,
+        summary: manifest.catalog_summary || manifest.business_meaning || "",
+        supportedOverlays: manifest.supported_overlays || [],
+        supportedLenses: manifest.supported_lenses || [],
+        supportedStateVariants: manifest.supported_state_variants || ["baseline", "shocked", "mitigated"],
+        businessMeaning: manifest.business_meaning || "",
+        shockMagnitude: manifest.shock_magnitude || "",
+      };
+    })
+    .filter(Boolean);
+}
+
+function isScenarioRunnable(scenarioId = selectedScenarioId) {
+  const manifest = getScenarioManifestById(scenarioId);
+  return Boolean(manifest?.investigation_steps?.length);
+}
+
+function setSelectedScenario(scenarioId, options = {}) {
+  if (!scenarioRuntimeData[scenarioId]) return;
+  selectedScenarioId = scenarioId;
+  demoData = scenarioRuntimeData[scenarioId];
+  currentPrompt = demoData.prompts?.[0]?.id || "cro";
+  if (!options.preserveStateVariant) {
+    currentState = "baseline";
+  }
+  if (!options.preservePage) {
+    currentPage = "home";
+  }
+  if (!options.preserveView) {
+    currentView = options.view || currentView;
+  }
+  if (!options.skipRuntimeReset) {
+    resetInvestigation();
+  }
+  const input = document.getElementById("commandInput");
+  if (input) {
+    input.value = getSelectedScenarioManifest()?.default_command || "Run investigation";
+  }
+}
 
 function clearInvestigationTimer() {
   if (investigationTimer) {
@@ -860,10 +1460,7 @@ function getCurrentStateData() {
 function getSupportedCommands() {
   return (
     runtimeState?.runtime?.supportedCommands || [
-      "Investigate NordBank AB shock",
-      "Explain why Insurance_General_Account is impacted",
-      "Show the propagation path",
-      "Replay investigation",
+      ...(getSelectedScenarioManifest()?.supported_commands || []),
     ]
   );
 }
@@ -956,7 +1553,8 @@ function getCurrentCommandText() {
   return (
     runtimeState?.investigation?.commandText ||
     document.getElementById("commandInput")?.value?.trim() ||
-    "Investigate NordBank AB shock"
+    getSelectedScenarioManifest()?.default_command ||
+    "Run investigation"
   );
 }
 
@@ -965,6 +1563,96 @@ function getPromptById(promptId) {
 }
 
 function getPromptResponse(promptId, stateId) {
+  const manifest = getSelectedScenarioManifest();
+  if (manifest?.scenario_id === "stibor_repricing_shock") {
+    return {
+      title: promptId === "cro" ? "Control Summary" : "Treasury Briefing",
+      sections: [
+        {
+          title: "What changed",
+          body:
+            stateId === "baseline"
+              ? "Benchmark-sensitive books remain quiet before the STIBOR move."
+              : stateId === "mitigated"
+                ? "Treasury_Liquidity remains visible, but the hedge stack has softened the funding-sensitive exposure."
+                : "Treasury_Liquidity becomes the primary operating consequence after the STIBOR repricing shock.",
+        },
+        {
+          title: "Why it propagated",
+          body:
+            stateId === "baseline"
+              ? "The benchmark and hedge path is latent until the fixing shock begins."
+              : "The propagation path runs through STIBOR 3M into Treasury_Liquidity, with IRS_Hedge_07 keeping the residual exposure visible but explainable.",
+        },
+        {
+          title: "Owner action now",
+          body:
+            stateId === "baseline"
+              ? "No treasury action is required before the repricing starts."
+              : "Treasury owns the first call: validate hedge support, confirm liquidity tolerance, and brief the CRO on residual benchmark-linked sensitivity.",
+        },
+      ],
+    };
+  }
+
+  if (manifest?.scenario_id === "collateral_impairment_wrong_way_risk") {
+    return {
+      title: "Collateral Quality Briefing",
+      sections: [
+        {
+          title: "What changed",
+          body:
+            stateId === "baseline"
+              ? "Collateral quality remains stable before impairment starts."
+              : "Collateral deterioration activates a wrong-way risk path into Insurance_General_Account.",
+        },
+        {
+          title: "Why it propagated",
+          body:
+            stateId === "baseline"
+              ? "The collateral chain is latent until impairment activates it."
+              : "The engine follows Nord Covered Funding AB, NCF Covered Bond 2030, and Collateral C221 to show why the insurance book becomes indirectly exposed.",
+        },
+        {
+          title: "Owner action now",
+          body:
+            stateId === "baseline"
+              ? "No collateral action is required in baseline."
+              : "Treasury should recheck haircut assumptions and keep the CRO aware of the residual wrong-way risk.",
+        },
+      ],
+    };
+  }
+
+  if (manifest?.scenario_id === "hedge_deterioration") {
+    return {
+      title: "Hedge Deterioration Briefing",
+      sections: [
+        {
+          title: "What changed",
+          body:
+            stateId === "baseline"
+              ? "Protection remains stable before the stress test."
+              : "Residual exposure rises because hedge effectiveness deteriorates under stress.",
+        },
+        {
+          title: "Why it propagated",
+          body:
+            stateId === "baseline"
+              ? "The hedge lane remains latent until stressed effectiveness declines."
+              : "The engine keeps the HEDGE_IRS_07 route explicit so the audience can see when protection stops being enough.",
+        },
+        {
+          title: "Owner action now",
+          body:
+            stateId === "baseline"
+              ? "No hedge repair is required before the incident starts."
+              : "Treasury should confirm why protection weakened and whether the hedge stack must be repaired before the next review window.",
+        },
+      ],
+    };
+  }
+
   if (promptId === "insurance") {
     return {
       title: "Indirect Portfolio Explanation",
@@ -1212,13 +1900,21 @@ function getInvestigationElapsedText() {
   return formatElapsed(startedAt, completedAt);
 }
 
+function getScenarioPrimaryOwner() {
+  const manifest = getSelectedScenarioManifest();
+  if (manifest?.scenario_family === "benchmark_repricing") return "Treasury";
+  if (manifest?.scenario_family === "hedge_deterioration") return "Treasury";
+  return "CRO";
+}
+
 function getAlarmPayload() {
   const runtimeAlarm = runtimeState?.investigation?.alarm;
   if (runtimeAlarm) return runtimeAlarm;
+  const owner = getScenarioPrimaryOwner();
   if (getCurrentInvestigationStatus() === "completed") {
     return {
       status: "live",
-      owner: "CRO",
+      owner,
       headline: "Owner call triggered",
       body: "The owner queue is live and the indirect insurance proof is now part of the escalation story.",
     };
@@ -1229,14 +1925,14 @@ function getAlarmPayload() {
   ) {
     return {
       status: "under_investigation",
-      owner: "CRO",
+      owner,
       headline: "Under investigation",
       body: "Warehouse and ontology are still resolving the blast radius before the owner call is sealed.",
     };
   }
   return {
     status: "pending",
-    owner: "CRO",
+    owner,
     headline: "Pending",
     body: "The incident is visible, but no owner call is active before the investigation starts.",
   };
@@ -1249,8 +1945,15 @@ function buildOwnerLanes() {
     investigationStepIndex,
     runtimeState?.investigation?.currentStepIndex ?? -1,
   );
+  const owners = Array.from(
+    new Set(
+      [...currentActions, ...shockedActions]
+        .map((item) => item.owner)
+        .filter(Boolean),
+    ),
+  );
 
-  return ["CRO", "Treasury", "PM"]
+  return owners
     .map((owner) => {
       const activeAction = currentActions.find((item) => item.owner === owner) || null;
       const fallbackAction = shockedActions.find((item) => item.owner === owner) || activeAction;
@@ -1348,8 +2051,20 @@ function buildTimelineEntries() {
 function applyHashState() {
   const rawHash = window.location.hash.replace(/^#/, "");
   if (!rawHash) return;
-  const [pageId, stateId, mode] = rawHash.split("::");
+  const [pageId, stateId, mode, scenarioId] = rawHash.split("::");
+  if (pageId === "catalog") {
+    currentView = "catalog";
+    if (stateId && scenarioRuntimeData[stateId]) {
+      setSelectedScenario(stateId, {
+        preserveView: true,
+        preservePage: true,
+        preserveStateVariant: true,
+      });
+    }
+    return;
+  }
   if (pageDefinitions.some((item) => item.id === pageId)) {
+    currentView = "control_room";
     currentPage = pageId;
   }
   if (demoData.states[stateId]) {
@@ -1358,36 +2073,67 @@ function applyHashState() {
   if (mode === "investigation") {
     requestedInvestigationFromHash = true;
   }
+  if (scenarioId && scenarioRuntimeData[scenarioId]) {
+    setSelectedScenario(scenarioId, {
+      preserveView: true,
+      preservePage: true,
+      preserveStateVariant: true,
+      skipRuntimeReset: true,
+    });
+  }
 }
 
 function updateHashState() {
+  if (currentView === "catalog") {
+    window.history.replaceState(null, "", `#catalog::${selectedScenarioId}`);
+    return;
+  }
   const mode = getCurrentInvestigationStatus() !== "idle" ? "::investigation" : "";
-  window.history.replaceState(null, "", `#${currentPage}::${currentState}${mode}`);
+  window.history.replaceState(
+    null,
+    "",
+    `#${currentPage}::${currentState}${mode}::${selectedScenarioId}`,
+  );
 }
 
 function applyDemoContentPayload(payload) {
   if (!payload?.content) return;
+  const targetScenarioId = payload.scenarioId || selectedScenarioId;
+  const targetContent = scenarioRuntimeData[targetScenarioId];
+  if (!targetContent) return;
   const content = payload.content;
   if (content.states?.baseline) {
-    demoData.states.baseline = { ...demoData.states.baseline, ...content.states.baseline };
+    targetContent.states.baseline = {
+      ...targetContent.states.baseline,
+      ...content.states.baseline,
+    };
   }
   if (content.states?.shocked) {
-    demoData.states.shocked = { ...demoData.states.shocked, ...content.states.shocked };
+    targetContent.states.shocked = {
+      ...targetContent.states.shocked,
+      ...content.states.shocked,
+    };
   }
   if (content.states?.mitigated) {
-    demoData.states.mitigated = { ...demoData.states.mitigated, ...content.states.mitigated };
+    targetContent.states.mitigated = {
+      ...targetContent.states.mitigated,
+      ...content.states.mitigated,
+    };
   }
   if (Array.isArray(content.safeControls)) {
-    demoData.safeControls = content.safeControls;
+    targetContent.safeControls = content.safeControls;
   }
   if (Array.isArray(content.timeline)) {
-    demoData.timeline = content.timeline;
+    targetContent.timeline = content.timeline;
   }
   if (Array.isArray(content.featuredPath)) {
-    demoData.featuredPath = content.featuredPath;
+    targetContent.featuredPath = content.featuredPath;
   }
   if (content.decompositionByState) {
-    demoData.decompositionByState = content.decompositionByState;
+    targetContent.decompositionByState = content.decompositionByState;
+  }
+  if (targetScenarioId === selectedScenarioId) {
+    demoData = targetContent;
   }
 }
 
@@ -1400,7 +2146,10 @@ async function bootstrapDemoContent(force = false) {
     ) {
       return;
     }
-    const response = await fetch("/api/demo/content", { cache: "no-store" });
+    const response = await fetch(
+      `/api/demo/content?scenario_id=${encodeURIComponent(selectedScenarioId)}`,
+      { cache: "no-store" },
+    );
     if (!response.ok) {
       throw new Error(`Demo content fetch failed: ${response.status}`);
     }
@@ -1417,6 +2166,14 @@ async function bootstrapDemoContent(force = false) {
 
 function applyRuntimeState(payload) {
   runtimeState = payload;
+  if (payload?.engine?.selectedScenarioId && scenarioRuntimeData[payload.engine.selectedScenarioId]) {
+    setSelectedScenario(payload.engine.selectedScenarioId, {
+      preserveView: true,
+      preservePage: true,
+      preserveStateVariant: true,
+      skipRuntimeReset: true,
+    });
+  }
   const investigation = payload?.investigation;
   if (!investigation) return;
 
@@ -1441,8 +2198,18 @@ function applyRuntimeState(payload) {
   }
 
   if (!traceSelectionLocked) {
-    if (investigation.currentStepId === "explain-indirect-impact") currentPrompt = "insurance";
-    if (investigation.currentStepId === "raise-owner-alarm") currentPrompt = "cro";
+    if (investigation.currentStepId === "explain-indirect-impact") {
+      currentPrompt =
+        demoData.prompts.find((item) => ["insurance", "path", "treasury"].includes(item.id))?.id ||
+        demoData.prompts?.[0]?.id ||
+        currentPrompt;
+    }
+    if (investigation.currentStepId === "raise-owner-alarm") {
+      currentPrompt =
+        demoData.prompts.find((item) => ["cro", "treasury", "preview"].includes(item.id))?.id ||
+        demoData.prompts?.[0]?.id ||
+        currentPrompt;
+    }
   }
 
   const input = document.getElementById("commandInput");
@@ -1545,6 +2312,7 @@ function connectRuntimeStream() {
   runtimeEventSource.addEventListener("state", handleStateMessage);
 
   [
+    "scenario_selected",
     "trace_step_started",
     "trace_step_progress",
     "trace_step_completed",
@@ -1589,7 +2357,19 @@ function bindControls() {
   controlsBound = true;
 
   document.getElementById("runInvestigationButton").addEventListener("click", () => {
+    if (currentView === "catalog") {
+      currentView = "control_room";
+      renderAll();
+      updateHashState();
+      return;
+    }
     void runInvestigation();
+  });
+
+  document.getElementById("openCatalogButton").addEventListener("click", () => {
+    currentView = "catalog";
+    renderAll();
+    updateHashState();
   });
 
   document.getElementById("replayInvestigationButton").addEventListener("click", () => {
@@ -1629,7 +2409,7 @@ function resetInvestigation() {
   }
   investigationStatus = "idle";
   investigationStepIndex = -1;
-  currentPrompt = "cro";
+  currentPrompt = demoData.prompts?.[0]?.id || "cro";
   currentGraphFocus = "all";
   selectedTraceStepId = null;
   traceSelectionLocked = false;
@@ -1641,10 +2421,19 @@ function resetInvestigation() {
 }
 
 async function runInvestigation(commandText = null) {
+  if (!isScenarioRunnable()) {
+    currentView = "control_room";
+    currentState = "shocked";
+    currentPage = "home";
+    renderAll();
+    updateHashState();
+    return;
+  }
   clearInvestigationTimer();
+  currentView = "control_room";
   currentState = "shocked";
   currentPage = "home";
-  currentPrompt = "insurance";
+  currentPrompt = demoData.prompts?.[1]?.id || demoData.prompts?.[0]?.id || "insurance";
   currentGraphFocus = "all";
   selectedTraceStepId = null;
   traceSelectionLocked = false;
@@ -1653,7 +2442,10 @@ async function runInvestigation(commandText = null) {
 
   const input = document.getElementById("commandInput");
   const effectiveCommand =
-    commandText || input?.value?.trim() || "Investigate NordBank AB shock";
+    commandText ||
+    input?.value?.trim() ||
+    getSelectedScenarioManifest()?.default_command ||
+    "Run investigation";
 
   if (input) {
     input.value = effectiveCommand;
@@ -1668,7 +2460,11 @@ async function runInvestigation(commandText = null) {
       await fetch("/api/investigation/run", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ state: "shocked", command: effectiveCommand }),
+        body: JSON.stringify({
+          state: "shocked",
+          command: effectiveCommand,
+          scenarioId: selectedScenarioId,
+        }),
       });
     } catch (error) {
       console.error("Failed to start live investigation", error);
@@ -1683,8 +2479,18 @@ async function runInvestigation(commandText = null) {
     investigationStepIndex = index;
     selectedTraceStepId = steps[index].id;
     currentGraphFocus = steps[index].graphFocus;
-    if (steps[index].surface === "data_agent") currentPrompt = "insurance";
-    if (steps[index].surface === "foundry") currentPrompt = "cro";
+    if (steps[index].surface === "data_agent") {
+      currentPrompt =
+        demoData.prompts.find((item) => ["insurance", "path", "treasury"].includes(item.id))?.id ||
+        demoData.prompts?.[0]?.id ||
+        currentPrompt;
+    }
+    if (steps[index].surface === "foundry") {
+      currentPrompt =
+        demoData.prompts.find((item) => ["cro", "treasury", "preview"].includes(item.id))?.id ||
+        demoData.prompts?.[0]?.id ||
+        currentPrompt;
+    }
     renderAll();
 
     if (index < steps.length - 1) {
@@ -1792,19 +2598,21 @@ function setSegmentedControl(container, items, activeId, onClick, toneResolver) 
 function renderBrandCluster() {
   const brandCluster = document.getElementById("brandCluster");
   const selectedStep = getSelectedTraceStep();
+  const manifest = getSelectedScenarioManifest();
 
   brandCluster.innerHTML = `
     <div class="brand-lockup">
       <div class="brand-mark" aria-hidden="true"></div>
       <div class="brand-copy">
-        <p class="eyebrow">Fabric blast radius runtime</p>
-        <h1 class="brand-title">NordBank Shock Control Room</h1>
+        <p class="eyebrow">Ontology-grounded scenario runtime</p>
+        <h1 class="brand-title">${escapeHtml(engineConfig.product.label)}</h1>
         <p class="brand-subline">
-          One bond reprices. Warehouse ranks the blast radius. Ontology exposes the hidden path.
-          The Data Agent and Foundry turn it into owner action without changing the locked NordBank story.
+          ${escapeHtml(engineConfig.product.heroLine)}
         </p>
         <div class="brand-meta">
-          <span class="brand-meta-item">Locked scenario</span>
+          <span class="brand-meta-item">${escapeHtml(manifest?.scenario_label || "Scenario")}</span>
+          <span class="brand-meta-item">${escapeHtml(manifest?.scenario_family || "scenario")}</span>
+          <span class="brand-meta-item">${escapeHtml(String(manifest?.capability_status || "implemented").replaceAll("_", " "))}</span>
           <span class="brand-meta-item">${escapeHtml(demoData.meta.workspace)}</span>
           <span class="brand-meta-item">${escapeHtml(demoData.meta.valuationDate)}</span>
           <span class="brand-meta-item">${escapeHtml(selectedStep?.system || "Control room ready")}</span>
@@ -1820,14 +2628,15 @@ function renderCommandSummary() {
   const selectedStep = getSelectedTraceStep();
   const alarm = getAlarmPayload();
   const insuranceImpact = getSelectedInsuranceImpact();
+  const manifest = getSelectedScenarioManifest();
 
   commandSummary.innerHTML = `
     <p class="eyebrow">Live incident strip</p>
     <div class="summary-strip">
       <div class="summary-card">
         <small>Incident</small>
-        <strong>NordBank AB credit shock day</strong>
-        <span>Shocked instrument: NordBank AB 2029 Senior FRN</span>
+        <strong>${escapeHtml(manifest?.scenario_label || "Scenario")}</strong>
+        <span>${escapeHtml(manifest?.seed_instrument || demoData.meta.headline)}</span>
       </div>
       <div class="summary-card">
         <small>Active step</small>
@@ -1851,10 +2660,12 @@ function renderCommandSummary() {
       <strong>${escapeHtml(state.heroMetric)}</strong>
       <span>
         ${currentState === "baseline"
-          ? "The runtime is idle. The network exists, but no owner queue is active."
-          : insuranceImpact
+          ? "The runtime is idle. The structural graph is ready, but no active propagation run is in flight."
+          : insuranceImpact && manifest?.scenario_id === "nordbank_credit_shock"
             ? `Insurance_General_Account remains the signature indirect proof at ${formatMoney(insuranceImpact.amount)}.`
-            : "The direct ranking is visible; the indirect proof is still being resolved."}
+            : manifest?.scenario_id === "stibor_repricing_shock"
+              ? "Treasury_Liquidity remains the first operating consequence of the benchmark move."
+              : "The direct ranking is visible and the engine is resolving the active propagation path."}
       </span>
     </div>
   `;
@@ -1881,23 +2692,35 @@ function renderRunConsole() {
   const selectedStep = getSelectedTraceStep();
   const totals = getTraceTotals();
   const alarm = getAlarmPayload();
+  const manifest = getSelectedScenarioManifest();
   const runtimeModeChip = document.getElementById("runtimeModeChip");
   const activeSystemChip = document.getElementById("activeSystemChip");
   const liveIndicator = document.getElementById("liveIndicator");
   const commandSuggestions = document.getElementById("commandSuggestions");
   const commandStatusRow = document.getElementById("commandStatusRow");
+  const runButton = document.getElementById("runInvestigationButton");
 
   runtimeModeChip.textContent = getModeChipLabel();
   activeSystemChip.textContent = selectedStep?.system || "Standby";
   liveIndicator.className = `live-link ${getLiveIndicatorClass()}`;
   liveIndicator.textContent = getConnectionLabel();
 
+  if (runButton) {
+    runButton.disabled = currentView !== "catalog" && !isScenarioRunnable();
+    runButton.textContent =
+      currentView === "catalog"
+        ? "Open Control Room"
+        : isScenarioRunnable()
+          ? "Run Investigation"
+          : "Preview only";
+  }
+
   commandSuggestions.innerHTML = getSupportedCommands()
     .map((item) => `<option value="${escapeHtml(item)}"></option>`)
     .join("");
 
   commandStatusRow.innerHTML = [
-    `Run ${humanizeEventType(getCurrentInvestigationStatus())}`,
+    `${manifest?.scenario_label || "Scenario"} · ${humanizeEventType(getCurrentInvestigationStatus())}`,
     `Step ${selectedStep?.sequence || 0}/${getInvestigationTraceSteps().length}`,
     `${formatDuration(totals.durationMs)} visible runtime`,
     `${formatCount(totals.citations)} citations`,
@@ -1920,6 +2743,13 @@ function renderIncidentHero() {
   const selectedStep = getSelectedTraceStep();
   const alarm = getAlarmPayload();
   const insuranceImpact = getSelectedInsuranceImpact();
+  const manifest = getSelectedScenarioManifest();
+  const signatureCopy =
+    manifest?.scenario_id === "nordbank_credit_shock"
+      ? "This portfolio does not directly hold the shocked bond. The runtime keeps showing the issuer-group and collateral route so the audience can see the machine proving the case."
+      : manifest?.scenario_id === "stibor_repricing_shock"
+        ? "The benchmark and hedge route is kept explicit so the treasury impact reads as a causal chain rather than just a number."
+        : "The engine keeps the structural route explicit so the active scenario remains explainable on stage.";
 
   hero.innerHTML = `
     <div class="hero-grid">
@@ -1933,12 +2763,10 @@ function renderIncidentHero() {
         </div>
 
         <div>
-          <p class="eyebrow">Locked scenario · executive control room</p>
-          <h2 class="hero-title">One bond repriced. The runtime made the blast radius inevitable.</h2>
+          <p class="eyebrow">Primary scenario · scenario control room</p>
+          <h2 class="hero-title">${escapeHtml(manifest?.scenario_label || "Scenario Control Room")}</h2>
           <p class="hero-subline">
-            This is the fixed NordBank investigation surface for the current Fabric, ontology,
-            Data Agent, and Foundry story. The business outcome stays visible while the live trace
-            proves how the system reached it.
+            ${escapeHtml(manifest?.business_meaning || engineConfig.product.summary)}
           </p>
         </div>
 
@@ -2017,12 +2845,9 @@ function renderIncidentHero() {
         </div>
 
         <div class="signal-card">
-          <small>Signature indirect proof</small>
-          <strong>Insurance_General_Account</strong>
-          <p>
-            This portfolio does not directly hold the shocked bond. The runtime keeps showing the
-            issuer-group and collateral route so the audience can see the machine proving the case.
-          </p>
+          <small>${escapeHtml(manifest?.scenario_id === "nordbank_credit_shock" ? "Signature indirect proof" : "Scenario proof card")}</small>
+          <strong>${escapeHtml(manifest?.scenario_id === "nordbank_credit_shock" ? "Insurance_General_Account" : manifest?.scenario_label || "Scenario proof")}</strong>
+          <p>${escapeHtml(signatureCopy)}</p>
         </div>
       </div>
     </div>
@@ -2143,8 +2968,18 @@ function renderTraceRail() {
       traceSelectionLocked = true;
       const selected = getSelectedTraceStep();
       currentGraphFocus = selected?.graphFocus || currentGraphFocus;
-      if (selected?.surface === "data_agent") currentPrompt = "insurance";
-      if (selected?.surface === "foundry") currentPrompt = "cro";
+      if (selected?.surface === "data_agent") {
+        currentPrompt =
+          demoData.prompts.find((item) => ["insurance", "path", "treasury"].includes(item.id))?.id ||
+          demoData.prompts?.[0]?.id ||
+          currentPrompt;
+      }
+      if (selected?.surface === "foundry") {
+        currentPrompt =
+          demoData.prompts.find((item) => ["cro", "treasury", "preview"].includes(item.id))?.id ||
+          demoData.prompts?.[0]?.id ||
+          currentPrompt;
+      }
       renderAll();
     });
   });
@@ -2941,9 +3776,157 @@ function renderPageButtons() {
   );
 }
 
+function renderCatalogStage() {
+  const catalogStage = document.getElementById("catalogStage");
+  const manifest = getSelectedScenarioManifest();
+  const overlays = engineConfig.taxonomy?.overlays || [];
+  const lenses = engineConfig.taxonomy?.lenses || [];
+  const stateVariants = engineConfig.taxonomy?.stateVariants || [];
+
+  catalogStage.innerHTML = `
+    <div class="catalog-shell">
+      <div class="catalog-hero">
+        <div>
+          <p class="eyebrow">Scenario catalog</p>
+          <h2>${escapeHtml(engineConfig.product.label)}</h2>
+          <p class="catalog-hero-copy">${escapeHtml(engineConfig.product.heroLine)}</p>
+          <p class="catalog-summary-copy">${escapeHtml(engineConfig.product.summary || "")}</p>
+        </div>
+        <div class="catalog-hero-actions">
+          <span class="status-chip chip-outline">${escapeHtml(getModeChipLabel())}</span>
+          <span class="status-chip ${getChipClassForStatus(manifest?.capability_status || "implemented")}">
+            ${escapeHtml(String(manifest?.capability_status || "implemented").replaceAll("_", " "))}
+          </span>
+        </div>
+      </div>
+
+      <div class="catalog-card-grid">
+        ${getScenarioCatalogItems()
+          .map(
+            (item) => `
+              <button
+                type="button"
+                class="catalog-card ${item.id === selectedScenarioId ? "is-selected" : ""}"
+                data-scenario-id="${escapeHtml(item.id)}"
+              >
+                <div class="catalog-card-top">
+                  <small>${escapeHtml(item.family.replaceAll("_", " "))}</small>
+                  <span class="status-chip ${getChipClassForStatus(item.capabilityStatus)}">
+                    ${escapeHtml(String(item.capabilityStatus).replaceAll("_", " "))}
+                  </span>
+                </div>
+                <strong>${escapeHtml(item.label)}</strong>
+                <p>${escapeHtml(item.summary)}</p>
+                <div class="catalog-card-meta">
+                  <span>${escapeHtml(item.shockMagnitude)}</span>
+                  <span>${escapeHtml(item.supportedStateVariants.join(" · "))}</span>
+                </div>
+              </button>
+            `,
+          )
+          .join("")}
+      </div>
+
+      <div class="catalog-chip-grid">
+        <div class="catalog-chip-block">
+          <small>Event overlay</small>
+          <div class="catalog-chip-list">
+            ${overlays
+              .map(
+                (item) => `
+                  <span class="status-chip ${
+                    manifest?.supported_overlays?.includes(item.scenario_id) ? "chip-warning" : "chip-outline"
+                  }">
+                    ${escapeHtml(item.scenario_label)}
+                  </span>
+                `,
+              )
+              .join("")}
+          </div>
+        </div>
+        <div class="catalog-chip-block">
+          <small>Analysis lens</small>
+          <div class="catalog-chip-list">
+            ${lenses
+              .map(
+                (item) => `
+                  <span class="status-chip ${
+                    manifest?.supported_lenses?.includes(item.scenario_id) ? "chip-mitigated" : "chip-outline"
+                  }">
+                    ${escapeHtml(item.scenario_label)}
+                  </span>
+                `,
+              )
+              .join("")}
+          </div>
+        </div>
+        <div class="catalog-chip-block">
+          <small>State variants</small>
+          <div class="catalog-chip-list">
+            ${stateVariants
+              .map(
+                (item) => `
+                  <span class="status-chip ${
+                    currentState === item.scenario_id ? getChipClassForStatus(item.scenario_id) : "chip-outline"
+                  }">
+                    ${escapeHtml(item.scenario_label)}
+                  </span>
+                `,
+              )
+              .join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-footer">
+        <div class="catalog-footer-copy">
+          <small>Selected scenario</small>
+          <strong>${escapeHtml(manifest?.scenario_label || "Scenario")}</strong>
+          <p>${escapeHtml(manifest?.business_meaning || "")}</p>
+        </div>
+        <button type="button" class="command-button command-button-primary" id="catalogOpenControlRoomButton">
+          ${isScenarioRunnable() ? "Open Control Room" : "Open Preview"}
+        </button>
+      </div>
+    </div>
+  `;
+
+  catalogStage.querySelectorAll("[data-scenario-id]").forEach((button) => {
+    button.addEventListener("click", () => {
+      setSelectedScenario(button.dataset.scenarioId, {
+        preserveView: true,
+      });
+      renderAll();
+      updateHashState();
+    });
+  });
+
+  const openButton = document.getElementById("catalogOpenControlRoomButton");
+  if (openButton) {
+    openButton.addEventListener("click", () => {
+      currentView = "control_room";
+      renderAll();
+      updateHashState();
+    });
+  }
+}
+
+function renderLayoutVisibility() {
+  const catalogStage = document.getElementById("catalogStage");
+  const workspaceGrid = document.getElementById("workspaceGrid");
+  if (!catalogStage || !workspaceGrid) return;
+  catalogStage.style.display = currentView === "catalog" ? "block" : "none";
+  workspaceGrid.style.display = currentView === "catalog" ? "none" : "grid";
+}
+
 function renderAll() {
   bindControls();
   renderCommandBar();
+  renderCatalogStage();
+  renderLayoutVisibility();
+  if (currentView === "catalog") {
+    return;
+  }
   renderIncidentHero();
   renderTraceRail();
   renderGraph();

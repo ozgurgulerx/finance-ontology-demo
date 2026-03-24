@@ -1,8 +1,20 @@
-# Fabric Blast Radius Demo
+# Financial Scenario Propagation Engine
 
-This repo contains the implementation package for a Microsoft Fabric demo that shows the blast radius of a single credit shock across a representative financial ecosystem.
+This repo contains the implementation package for a Microsoft Fabric demo positioned as a bounded **Financial Scenario Propagation Engine**.
 
-## Locked Scenario
+Hero line:
+
+`Run a market event. Trace the blast radius. Explain the hidden path. Trigger owner action.`
+
+The engine currently supports a bounded family of scenario types:
+- credit stress
+- benchmark repricing
+- collateral impairment / wrong-way risk
+- hedge deterioration
+
+It does not claim arbitrary free-form simulation, Monte Carlo stress testing, or portfolio optimization.
+
+## Flagship Scenario
 
 - issuer: `NordBank AB`
 - shocked instrument: `NordBank AB 2029 Senior FRN`
@@ -12,6 +24,23 @@ This repo contains the implementation package for a Microsoft Fabric demo that s
 - spread move: `+230 bps`
 - featured indirect portfolio: `Insurance_General_Account`
 - hero metric: `SEK 15.9M stressed exposure surfaced across 3 portfolios in 25 minutes`
+
+NordBank Credit Shock remains the strongest end-to-end path and the main proof of ontology value.
+
+## Scenario Catalog
+
+Primary scenario families:
+- `NordBank Credit Shock` — implemented, flagship
+- `STIBOR Repricing Shock` — preview-capable, benchmark-led treasury path
+- `Collateral Impairment / Wrong-Way Risk` — preview profile
+- `Hedge Deterioration` — preview profile
+
+Secondary controls:
+- `Rating Watch Overlay`
+- `Issuer-Group Concentration Lens`
+- `Baseline`
+- `Shocked`
+- `Mitigated`
 
 ## Current Repo Contents
 
@@ -46,25 +75,26 @@ Review the generated metadata:
 - [fact_shock_impact.csv](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/data/seed/fact_shock_impact.csv)
 - [graph_export_validation.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/graph_exports/graph_export_validation.md)
 
-Run the standalone investigation console:
+Run the new frontend control room:
 
 ```bash
-DEMO_LIVE_MODE=hybrid ./scripts/run_demo_ui.sh
+DEMO_LIVE_MODE=hybrid ./scripts/run_frontend_demo.sh
 ```
 
 Then open:
 
 ```text
-http://localhost:8123/ui/#home::baseline
+http://127.0.0.1:3000
 ```
 
-The primary demo surface is now the standalone `Shock Investigation Console`:
+The primary demo surface is now the Next frontend `Financial Scenario Propagation Engine`:
 
-- left column: business impact and owner alarm
-- center column: staged graph propagation
-- right column: live trace rail and evidence console
+- top command bar: scenario selection, mode, controls
+- left column: persistent investigation ledger
+- center column: zoomable causal graph explorer
+- right column: IQ reasoning plane, owner action, and timeline
 
-The old page pills remain as secondary drill-downs.
+The old `/ui/` shell is now secondary only.
 
 ## Key Documents
 
@@ -76,6 +106,7 @@ The old page pills remain as secondary drill-downs.
 - live demo script: [demo_script.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/demo_script.md)
 - live runtime progression: [demo_live.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/demo_live.md)
 - investigation console architecture: [investigation_console_architecture.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/investigation_console_architecture.md)
+- frontend engine architecture: [frontend_engine_architecture.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/frontend_engine_architecture.md)
 
 ## SQL Artifacts
 
