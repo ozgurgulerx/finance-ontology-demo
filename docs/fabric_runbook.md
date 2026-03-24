@@ -12,7 +12,7 @@ Provide the operator with exact deployment steps for the Fabric-side demo assets
 
 ## Required Items
 
-- `bank_ontology_runtime_lakehouse`
+- `bank_ontology_lakehouse`
 - `bank_ontology_warehouse`
 - `bank_ontology_semantic`
 - `bank_ontology_graph`
@@ -37,7 +37,7 @@ Note:
 ## Lakehouse deployment
 
 1. Open workspace `bank-ontology-demo`.
-2. Create or confirm `bank_ontology_runtime_lakehouse`.
+2. Create or confirm `bank_ontology_lakehouse`.
 3. Run [create_lakehouse_tables.sql](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/sql/create_lakehouse_tables.sql) in a Lakehouse-compatible SQL context.
 4. Load the seed CSVs into the curated tables.
 5. Validate row counts and key IDs against the locked scenario.

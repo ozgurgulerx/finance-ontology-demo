@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NordBank Shock Control Room</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="command-bar">
+        <div class="command-brand" id="brandCluster"></div>
+
+        <div class="command-summary" id="commandSummary"></div>
+
+        <div class="command-actions">
+          <div class="health-strip" id="statusRail"></div>
+
+          <div class="run-console">
+            <div class="run-console-top">
+              <div class="surface-chips">
+                <span class="status-chip chip-outline" id="runtimeModeChip">Mode</span>
+                <span class="status-chip chip-outline" id="activeSystemChip">System</span>
+              </div>
+              <div class="live-link" id="liveIndicator"></div>
+            </div>
+
+            <label class="command-label" for="commandInput">Constrained operator command</label>
+            <div class="command-input-row">
+              <input
+                id="commandInput"
+                class="command-input"
+                list="commandSuggestions"
+                autocomplete="off"
+                spellcheck="false"
+                value="Investigate NordBank AB shock"
+              />
+              <datalist id="commandSuggestions"></datalist>
+              <button class="command-button command-button-primary" id="runInvestigationButton">
+                Run Investigation
+              </button>
+            </div>
+
+            <div class="command-actions-row">
+              <button class="command-button" id="replayInvestigationButton">Replay</button>
+              <button class="command-button" id="resetInvestigationButton">Reset to Baseline</button>
+            </div>
+
+            <div class="command-status-row" id="commandStatusRow"></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace-grid">
+        <aside class="trace-frame" id="traceFrame">
+          <div class="trace-frame-shell">
+            <div class="trace-frame-header">
+              <div>
+                <p class="eyebrow eyebrow-on-dark">Live Runtime Trace</p>
+                <h2 class="trace-title">Inside the machine</h2>
+              </div>
+
+              <div class="trace-frame-actions">
+                <button class="trace-action" id="traceFollowButton">Follow live</button>
+                <button class="trace-action" id="traceToggleButton">Collapse</button>
+              </div>
+            </div>
+
+            <div class="trace-aggregate" id="traceAggregate"></div>
+            <div class="trace-rail" id="traceRail"></div>
+          </div>
+        </aside>
+
+        <main class="center-stage">
+          <section class="incident-hero panel" id="incidentHero"></section>
+
+          <section class="propagation-stage panel">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Curated propagation map</p>
+                <h2>Propagation Surface</h2>
+              </div>
+
+              <div class="surface-chips">
+                <span class="status-chip chip-outline" id="graphModeChip">Graph</span>
+                <span class="status-chip chip-outline" id="traceStatusChip">Ready</span>
+              </div>
+            </div>
+
+            <div class="graph-caption" id="graphCaption"></div>
+            <div class="graph-meta-grid" id="graphMetaStrip"></div>
+
+            <div class="graph-frame">
+              <svg id="graphSvg" viewBox="0 0 1280 560" role="img" aria-label="Blast radius graph"></svg>
+            </div>
+
+            <div class="graph-legend" id="graphLegend"></div>
+          </section>
+
+          <section class="explanation-stage" id="explanationDeck"></section>
+
+          <section class="narrative-dock panel">
+            <div class="section-header narrative-header">
+              <div>
+                <p class="eyebrow">Replay and drill-down</p>
+                <h2>Narrative Surfaces</h2>
+              </div>
+
+              <div class="segment-block">
+                <span class="segment-label">View</span>
+                <div class="segmented-control segmented-control-compact" id="pageButtons"></div>
+              </div>
+            </div>
+
+            <div class="narrative-detail" id="pageDetail"></div>
+          </section>
+        </main>
+
+        <aside class="right-stage">
+          <section class="impact-surface panel" id="impactSummary"></section>
+          <section class="owner-surface panel" id="ownerActionBoard"></section>
+          <section class="timeline-surface panel" id="incidentTimeline"></section>
+          <section class="brief-surface panel" id="finalBrief"></section>
+        </aside>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
