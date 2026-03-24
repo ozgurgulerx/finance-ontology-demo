@@ -29,35 +29,41 @@ SELECT *
 FROM dbo.featured_path_storyboard_view
 ORDER BY step_order;
 
--- 7. Direct holdings of the shocked asset
+-- 7. Featured network graph dataset
+SELECT *
+FROM dbo.featured_network_visual_view
+WHERE shock_scenario_id = 'SCN_SHOCKED'
+ORDER BY row_type, emphasis_rank, record_id;
+
+-- 8. Direct holdings of the shocked asset
 SELECT *
 FROM dbo.direct_holdings_by_shocked_asset_view
 ORDER BY market_value_amount DESC;
 
--- 8. Issuer-group exposure by portfolio
+-- 9. Issuer-group exposure by portfolio
 SELECT *
 FROM dbo.issuer_group_exposure_by_portfolio_view
 WHERE shock_scenario_id = 'SCN_SHOCKED'
 ORDER BY stressed_exposure_amount DESC;
 
--- 9. Exposure decomposition by portfolio
+-- 10. Exposure decomposition by portfolio
 SELECT *
 FROM dbo.exposure_decomposition_view
 WHERE shock_scenario_id = 'SCN_SHOCKED'
 ORDER BY stressed_exposure_amount DESC;
 
--- 10. Safe-control explanation
+-- 11. Safe-control explanation
 SELECT *
 FROM dbo.safe_control_explanation_view
 ORDER BY impact_amount ASC;
 
--- 11. Action board queue
+-- 12. Action board queue
 SELECT *
 FROM dbo.breach_action_view
 WHERE shock_scenario_id = 'SCN_SHOCKED'
 ORDER BY CASE owner_role WHEN 'CRO' THEN 1 WHEN 'Treasury' THEN 2 ELSE 3 END;
 
--- 12. Event timeline
+-- 13. Event timeline
 SELECT *
 FROM dbo.event_timeline_view
 ORDER BY timeline_ts;

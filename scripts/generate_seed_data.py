@@ -452,17 +452,215 @@ def build_seed_data() -> dict[str, list[dict]]:
     ]
 
     instrument_specs = [
-        ("INST_NORDBANK_FRN_2029", "NordBank AB 2029 Senior FRN", "SE000NBFRN29", "ISS_NORDBANK", "Bond", "SeniorFRN", "SEK", "Senior Unsecured", "Floating", 125.0, "BM_STIBOR_3M", "2029-11-15", "2024-11-15", 2.4, 9200.0, 4300.0, 63.0),
-        ("INST_NCF_COVERED_2030", "NCF Covered Bond 2030", "SE000NCFCB30", "ISS_NCF", "Bond", "CoveredBond", "SEK", "Covered", "Floating", 78.0, "BM_STIBOR_3M", "2030-06-20", "2025-06-20", 3.0, 7600.0, 1800.0, 71.0),
-        ("INST_NORDBANK_SUBNOTE_2031", "NordBank AB 2031 Subordinated Note", "SE000NBSUB31", "ISS_NORDBANK", "Bond", "Subordinated", "SEK", "Tier 2", "Fixed", 0.0, "BM_SEK_GOVT_5Y", "2031-03-01", "2024-03-01", 4.7, 11800.0, 6200.0, 48.0),
-        ("INST_SVEABANK_FRN_2029", "SveaBank AB 2029 Senior FRN", "SE000SVFRN29", "ISS_SVEABANK", "Bond", "SeniorFRN", "SEK", "Senior Unsecured", "Floating", 102.0, "BM_STIBOR_3M", "2029-09-30", "2024-09-30", 2.1, 8300.0, 2600.0, 66.0),
-        ("INST_NAF_FRN_2029", "Nordic Agency Funding 2029 FRN", "SE000NAFFRN29", "ISS_NAF", "Bond", "AgencyFRN", "SEK", "Senior", "Floating", 62.0, "BM_STIBOR_3M", "2029-12-10", "2024-12-10", 2.0, 6200.0, 1200.0, 82.0),
-        ("INST_SWED_GOV_2028", "Sweden Government 2028", "SE000GOV2028", "ISS_SWEDISH_DEBT", "Bond", "Sovereign", "SEK", "Sovereign", "Fixed", 0.0, "BM_SEK_GOVT_5Y", "2028-10-12", "2023-10-12", 1.8, 5200.0, 300.0, 95.0),
-        ("INST_NORDTREASURY_SECURED_2028", "NordTreasury Secured Note 2028", "SE000NTSEC28", "ISS_NORDTREASURY", "Note", "SecuredFunding", "SEK", "Secured", "Floating", 55.0, "BM_STIBOR_3M", "2028-07-15", "2025-07-15", 1.9, 5800.0, 1400.0, 58.0),
-        ("INST_SEK_TBILL_2026", "SEK Treasury Bill 2026", "SE000TBILL26", "ISS_SWEDISH_DEBT", "Bill", "TreasuryBill", "SEK", "Sovereign", "Discount", 0.0, "BM_SEK_GOVT_5Y", "2026-11-30", "2025-11-30", 0.7, 1700.0, 50.0, 99.0),
-        ("INST_IRS_STIBOR_PAYFIX_2030", "STIBOR Pay Fix IRS 2030", "DERIVIRS2030", "ISS_NORDIC_CLEAR", "Derivative", "IRS", "SEK", "Derivative", "Swap", 0.0, "BM_STIBOR_3M", "2030-12-31", "2025-01-02", 3.1, 0.0, 0.0, 54.0),
-        ("INST_CDS_NORDBANK_5Y", "NordBank 5Y CDS", "DERIVCDSNB5Y", "ISS_NORDIC_CLEAR", "Derivative", "CDS", "SEK", "Derivative", "Swap", 0.0, "BM_STIBOR_3M", "2031-03-23", "2026-03-23", 4.0, 0.0, 0.0, 46.0),
-        ("INST_TRS_NORDIC_CREDIT_2029", "Nordic Credit TRS 2029", "DERIVTRS2029", "ISS_NORDIC_CLEAR", "Derivative", "TRS", "SEK", "Derivative", "Swap", 0.0, "BM_STIBOR_3M", "2029-12-31", "2025-01-02", 2.5, 0.0, 0.0, 52.0),
+        (
+            "INST_NORDBANK_FRN_2029",
+            "NordBank AB 2029 Senior FRN",
+            "SE000NBFRN29",
+            "ISS_NORDBANK",
+            "Bond",
+            "SeniorFRN",
+            "SEK",
+            "Senior Unsecured",
+            "Floating",
+            125.0,
+            "BM_STIBOR_3M",
+            "2029-11-15",
+            "2024-11-15",
+            2.4,
+            9200.0,
+            4300.0,
+            63.0,
+        ),
+        (
+            "INST_NCF_COVERED_2030",
+            "NCF Covered Bond 2030",
+            "SE000NCFCB30",
+            "ISS_NCF",
+            "Bond",
+            "CoveredBond",
+            "SEK",
+            "Covered",
+            "Floating",
+            78.0,
+            "BM_STIBOR_3M",
+            "2030-06-20",
+            "2025-06-20",
+            3.0,
+            7600.0,
+            1800.0,
+            71.0,
+        ),
+        (
+            "INST_NORDBANK_SUBNOTE_2031",
+            "NordBank AB 2031 Subordinated Note",
+            "SE000NBSUB31",
+            "ISS_NORDBANK",
+            "Bond",
+            "Subordinated",
+            "SEK",
+            "Tier 2",
+            "Fixed",
+            0.0,
+            "BM_SEK_GOVT_5Y",
+            "2031-03-01",
+            "2024-03-01",
+            4.7,
+            11800.0,
+            6200.0,
+            48.0,
+        ),
+        (
+            "INST_SVEABANK_FRN_2029",
+            "SveaBank AB 2029 Senior FRN",
+            "SE000SVFRN29",
+            "ISS_SVEABANK",
+            "Bond",
+            "SeniorFRN",
+            "SEK",
+            "Senior Unsecured",
+            "Floating",
+            102.0,
+            "BM_STIBOR_3M",
+            "2029-09-30",
+            "2024-09-30",
+            2.1,
+            8300.0,
+            2600.0,
+            66.0,
+        ),
+        (
+            "INST_NAF_FRN_2029",
+            "Nordic Agency Funding 2029 FRN",
+            "SE000NAFFRN29",
+            "ISS_NAF",
+            "Bond",
+            "AgencyFRN",
+            "SEK",
+            "Senior",
+            "Floating",
+            62.0,
+            "BM_STIBOR_3M",
+            "2029-12-10",
+            "2024-12-10",
+            2.0,
+            6200.0,
+            1200.0,
+            82.0,
+        ),
+        (
+            "INST_SWED_GOV_2028",
+            "Sweden Government 2028",
+            "SE000GOV2028",
+            "ISS_SWEDISH_DEBT",
+            "Bond",
+            "Sovereign",
+            "SEK",
+            "Sovereign",
+            "Fixed",
+            0.0,
+            "BM_SEK_GOVT_5Y",
+            "2028-10-12",
+            "2023-10-12",
+            1.8,
+            5200.0,
+            300.0,
+            95.0,
+        ),
+        (
+            "INST_NORDTREASURY_SECURED_2028",
+            "NordTreasury Secured Note 2028",
+            "SE000NTSEC28",
+            "ISS_NORDTREASURY",
+            "Note",
+            "SecuredFunding",
+            "SEK",
+            "Secured",
+            "Floating",
+            55.0,
+            "BM_STIBOR_3M",
+            "2028-07-15",
+            "2025-07-15",
+            1.9,
+            5800.0,
+            1400.0,
+            58.0,
+        ),
+        (
+            "INST_SEK_TBILL_2026",
+            "SEK Treasury Bill 2026",
+            "SE000TBILL26",
+            "ISS_SWEDISH_DEBT",
+            "Bill",
+            "TreasuryBill",
+            "SEK",
+            "Sovereign",
+            "Discount",
+            0.0,
+            "BM_SEK_GOVT_5Y",
+            "2026-11-30",
+            "2025-11-30",
+            0.7,
+            1700.0,
+            50.0,
+            99.0,
+        ),
+        (
+            "INST_IRS_STIBOR_PAYFIX_2030",
+            "STIBOR Pay Fix IRS 2030",
+            "DERIVIRS2030",
+            "ISS_NORDIC_CLEAR",
+            "Derivative",
+            "IRS",
+            "SEK",
+            "Derivative",
+            "Swap",
+            0.0,
+            "BM_STIBOR_3M",
+            "2030-12-31",
+            "2025-01-02",
+            3.1,
+            0.0,
+            0.0,
+            54.0,
+        ),
+        (
+            "INST_CDS_NORDBANK_5Y",
+            "NordBank 5Y CDS",
+            "DERIVCDSNB5Y",
+            "ISS_NORDIC_CLEAR",
+            "Derivative",
+            "CDS",
+            "SEK",
+            "Derivative",
+            "Swap",
+            0.0,
+            "BM_STIBOR_3M",
+            "2031-03-23",
+            "2026-03-23",
+            4.0,
+            0.0,
+            0.0,
+            46.0,
+        ),
+        (
+            "INST_TRS_NORDIC_CREDIT_2029",
+            "Nordic Credit TRS 2029",
+            "DERIVTRS2029",
+            "ISS_NORDIC_CLEAR",
+            "Derivative",
+            "TRS",
+            "SEK",
+            "Derivative",
+            "Swap",
+            0.0,
+            "BM_STIBOR_3M",
+            "2029-12-31",
+            "2025-01-02",
+            2.5,
+            0.0,
+            0.0,
+            52.0,
+        ),
     ]
 
     dim_instrument = []
@@ -974,44 +1172,200 @@ def build_seed_data() -> dict[str, list[dict]]:
         )
 
     market_specs = {
-        "INST_NORDBANK_FRN_2029": {"pre_price": 100.4, "post_price": 81.0, "spread_pre": 145.0, "spread_post": 375.0, "yield_pre": 4.08, "yield_post": 6.62},
-        "INST_NCF_COVERED_2030": {"pre_price": 100.8, "post_price": 93.2, "spread_pre": 74.0, "spread_post": 169.0, "yield_pre": 3.10, "yield_post": 4.21},
-        "INST_NORDBANK_SUBNOTE_2031": {"pre_price": 99.7, "post_price": 86.3, "spread_pre": 220.0, "spread_post": 410.0, "yield_pre": 5.35, "yield_post": 7.44},
-        "INST_SVEABANK_FRN_2029": {"pre_price": 100.2, "post_price": 98.5, "spread_pre": 132.0, "spread_post": 149.0, "yield_pre": 3.92, "yield_post": 4.08},
-        "INST_NAF_FRN_2029": {"pre_price": 100.1, "post_price": 99.0, "spread_pre": 58.0, "spread_post": 69.0, "yield_pre": 2.88, "yield_post": 3.02},
-        "INST_SWED_GOV_2028": {"pre_price": 101.0, "post_price": 101.4, "spread_pre": 0.0, "spread_post": 0.0, "yield_pre": 1.85, "yield_post": 1.77},
-        "INST_NORDTREASURY_SECURED_2028": {"pre_price": 100.0, "post_price": 97.8, "spread_pre": 86.0, "spread_post": 118.0, "yield_pre": 3.42, "yield_post": 3.95},
-        "INST_SEK_TBILL_2026": {"pre_price": 99.3, "post_price": 99.4, "spread_pre": 0.0, "spread_post": 0.0, "yield_pre": 2.01, "yield_post": 1.96},
-        "INST_IRS_STIBOR_PAYFIX_2030": {"pre_price": 100.0, "post_price": 101.1, "spread_pre": 0.0, "spread_post": 0.0, "yield_pre": 2.65, "yield_post": 2.83},
-        "INST_CDS_NORDBANK_5Y": {"pre_price": 100.0, "post_price": 105.2, "spread_pre": 0.0, "spread_post": 0.0, "yield_pre": 2.65, "yield_post": 2.83},
-        "INST_TRS_NORDIC_CREDIT_2029": {"pre_price": 100.0, "post_price": 101.8, "spread_pre": 0.0, "spread_post": 0.0, "yield_pre": 2.65, "yield_post": 2.83},
+        "INST_NORDBANK_FRN_2029": {
+            "pre_price": 100.4,
+            "post_price": 81.0,
+            "spread_pre": 145.0,
+            "spread_post": 375.0,
+            "yield_pre": 4.08,
+            "yield_post": 6.62,
+        },
+        "INST_NCF_COVERED_2030": {
+            "pre_price": 100.8,
+            "post_price": 93.2,
+            "spread_pre": 74.0,
+            "spread_post": 169.0,
+            "yield_pre": 3.10,
+            "yield_post": 4.21,
+        },
+        "INST_NORDBANK_SUBNOTE_2031": {
+            "pre_price": 99.7,
+            "post_price": 86.3,
+            "spread_pre": 220.0,
+            "spread_post": 410.0,
+            "yield_pre": 5.35,
+            "yield_post": 7.44,
+        },
+        "INST_SVEABANK_FRN_2029": {
+            "pre_price": 100.2,
+            "post_price": 98.5,
+            "spread_pre": 132.0,
+            "spread_post": 149.0,
+            "yield_pre": 3.92,
+            "yield_post": 4.08,
+        },
+        "INST_NAF_FRN_2029": {
+            "pre_price": 100.1,
+            "post_price": 99.0,
+            "spread_pre": 58.0,
+            "spread_post": 69.0,
+            "yield_pre": 2.88,
+            "yield_post": 3.02,
+        },
+        "INST_SWED_GOV_2028": {
+            "pre_price": 101.0,
+            "post_price": 101.4,
+            "spread_pre": 0.0,
+            "spread_post": 0.0,
+            "yield_pre": 1.85,
+            "yield_post": 1.77,
+        },
+        "INST_NORDTREASURY_SECURED_2028": {
+            "pre_price": 100.0,
+            "post_price": 97.8,
+            "spread_pre": 86.0,
+            "spread_post": 118.0,
+            "yield_pre": 3.42,
+            "yield_post": 3.95,
+        },
+        "INST_SEK_TBILL_2026": {
+            "pre_price": 99.3,
+            "post_price": 99.4,
+            "spread_pre": 0.0,
+            "spread_post": 0.0,
+            "yield_pre": 2.01,
+            "yield_post": 1.96,
+        },
+        "INST_IRS_STIBOR_PAYFIX_2030": {
+            "pre_price": 100.0,
+            "post_price": 101.1,
+            "spread_pre": 0.0,
+            "spread_post": 0.0,
+            "yield_pre": 2.65,
+            "yield_post": 2.83,
+        },
+        "INST_CDS_NORDBANK_5Y": {
+            "pre_price": 100.0,
+            "post_price": 105.2,
+            "spread_pre": 0.0,
+            "spread_post": 0.0,
+            "yield_pre": 2.65,
+            "yield_post": 2.83,
+        },
+        "INST_TRS_NORDIC_CREDIT_2029": {
+            "pre_price": 100.0,
+            "post_price": 101.8,
+            "spread_pre": 0.0,
+            "spread_post": 0.0,
+            "yield_pre": 2.65,
+            "yield_post": 2.83,
+        },
     }
 
-    position_specs = [
-        ("P1042", "PORT_NORDIC_INCOME_ALPHA", "INST_NORDBANK_FRN_2029", 40000000.0, True),
-        ("P1043", "PORT_NORDIC_INCOME_ALPHA", "INST_SVEABANK_FRN_2029", 18000000.0, True),
-        ("P2041", "PORT_TREASURY_LIQUIDITY", "INST_NORDBANK_FRN_2029", 25000000.0, True),
+    position_specs: list[tuple[str, str, str, float, bool]] = [
+        (
+            "P1042",
+            "PORT_NORDIC_INCOME_ALPHA",
+            "INST_NORDBANK_FRN_2029",
+            40000000.0,
+            True,
+        ),
+        (
+            "P1043",
+            "PORT_NORDIC_INCOME_ALPHA",
+            "INST_SVEABANK_FRN_2029",
+            18000000.0,
+            True,
+        ),
+        (
+            "P2041",
+            "PORT_TREASURY_LIQUIDITY",
+            "INST_NORDBANK_FRN_2029",
+            25000000.0,
+            True,
+        ),
         ("P2042", "PORT_TREASURY_LIQUIDITY", "INST_NAF_FRN_2029", 35000000.0, True),
         ("P2043", "PORT_TREASURY_LIQUIDITY", "INST_SWED_GOV_2028", 15000000.0, True),
-        ("P3041", "PORT_INSURANCE_GENERAL_ACCOUNT", "INST_NORDTREASURY_SECURED_2028", 30000000.0, True),
-        ("P3042", "PORT_INSURANCE_GENERAL_ACCOUNT", "INST_SWED_GOV_2028", 20000000.0, True),
-        ("P4041", "PORT_CLIENT_MANDATE_SE_01", "INST_NORDBANK_SUBNOTE_2031", 12000000.0, True),
-        ("P4042", "PORT_CLIENT_MANDATE_SE_01", "INST_NORDBANK_FRN_2029", 8000000.0, True),
-        ("P4043", "PORT_CLIENT_MANDATE_SE_01", "INST_SVEABANK_FRN_2029", 10000000.0, True),
-        ("P5041", "PORT_AGENCY_LIQUIDITY_BUFFER", "INST_NAF_FRN_2029", 25000000.0, True),
-        ("P5042", "PORT_AGENCY_LIQUIDITY_BUFFER", "INST_SWED_GOV_2028", 15000000.0, True),
-        ("P6041", "PORT_SOVEREIGN_SHORT_DURATION", "INST_SWED_GOV_2028", 40000000.0, True),
-        ("P6042", "PORT_SOVEREIGN_SHORT_DURATION", "INST_SEK_TBILL_2026", 18000000.0, True),
+        (
+            "P3041",
+            "PORT_INSURANCE_GENERAL_ACCOUNT",
+            "INST_NORDTREASURY_SECURED_2028",
+            30000000.0,
+            True,
+        ),
+        (
+            "P3042",
+            "PORT_INSURANCE_GENERAL_ACCOUNT",
+            "INST_SWED_GOV_2028",
+            20000000.0,
+            True,
+        ),
+        (
+            "P4041",
+            "PORT_CLIENT_MANDATE_SE_01",
+            "INST_NORDBANK_SUBNOTE_2031",
+            12000000.0,
+            True,
+        ),
+        (
+            "P4042",
+            "PORT_CLIENT_MANDATE_SE_01",
+            "INST_NORDBANK_FRN_2029",
+            8000000.0,
+            True,
+        ),
+        (
+            "P4043",
+            "PORT_CLIENT_MANDATE_SE_01",
+            "INST_SVEABANK_FRN_2029",
+            10000000.0,
+            True,
+        ),
+        (
+            "P5041",
+            "PORT_AGENCY_LIQUIDITY_BUFFER",
+            "INST_NAF_FRN_2029",
+            25000000.0,
+            True,
+        ),
+        (
+            "P5042",
+            "PORT_AGENCY_LIQUIDITY_BUFFER",
+            "INST_SWED_GOV_2028",
+            15000000.0,
+            True,
+        ),
+        (
+            "P6041",
+            "PORT_SOVEREIGN_SHORT_DURATION",
+            "INST_SWED_GOV_2028",
+            40000000.0,
+            True,
+        ),
+        (
+            "P6042",
+            "PORT_SOVEREIGN_SHORT_DURATION",
+            "INST_SEK_TBILL_2026",
+            18000000.0,
+            True,
+        ),
     ]
 
-    issuer_by_instrument = {row["instrument_id"]: row["primary_issuer_id"] for row in dim_instrument}
+    issuer_by_instrument = {
+        row["instrument_id"]: row["primary_issuer_id"] for row in dim_instrument
+    }
     portfolio_by_id = {row["portfolio_id"]: row for row in dim_portfolio}
     instrument_by_id = {row["instrument_id"]: row for row in dim_instrument}
-    hedge_by_id = {row["hedge_id"]: row for row in dim_hedge}
     scenario_by_id = {row["shock_scenario_id"]: row for row in dim_shock_scenario}
 
     fact_position = []
-    for position_id, portfolio_id, instrument_id, face_amount, direct_flag in position_specs:
+    for (
+        position_id,
+        portfolio_id,
+        instrument_id,
+        face_amount,
+        direct_flag,
+    ) in position_specs:
         pre_price = market_specs[instrument_id]["pre_price"]
         fact_position.append(
             {
@@ -1038,59 +1392,351 @@ def build_seed_data() -> dict[str, list[dict]]:
         )
 
     bridge_position_benchmark = [
-        {"position_benchmark_relationship_id": "PBM_P1042", "position_snapshot_id": "P1042_20260323", "instrument_id": "INST_NORDBANK_FRN_2029", "benchmark_id": "BM_STIBOR_3M", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.92, "spread_beta": 1.20, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P1043", "position_snapshot_id": "P1043_20260323", "instrument_id": "INST_SVEABANK_FRN_2029", "benchmark_id": "BM_STIBOR_3M", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.78, "spread_beta": 0.40, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P2041", "position_snapshot_id": "P2041_20260323", "instrument_id": "INST_NORDBANK_FRN_2029", "benchmark_id": "BM_STIBOR_3M", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.86, "spread_beta": 1.10, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P2042", "position_snapshot_id": "P2042_20260323", "instrument_id": "INST_NAF_FRN_2029", "benchmark_id": "BM_STIBOR_3M", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.60, "spread_beta": 0.15, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P3041", "position_snapshot_id": "P3041_20260323", "instrument_id": "INST_NORDTREASURY_SECURED_2028", "benchmark_id": "BM_STIBOR_3M", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.52, "spread_beta": 0.30, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P3042", "position_snapshot_id": "P3042_20260323", "instrument_id": "INST_SWED_GOV_2028", "benchmark_id": "BM_SEK_GOVT_5Y", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.45, "spread_beta": -0.20, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P4041", "position_snapshot_id": "P4041_20260323", "instrument_id": "INST_NORDBANK_SUBNOTE_2031", "benchmark_id": "BM_SEK_GOVT_5Y", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.68, "spread_beta": 0.90, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P4042", "position_snapshot_id": "P4042_20260323", "instrument_id": "INST_NORDBANK_FRN_2029", "benchmark_id": "BM_STIBOR_3M", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.81, "spread_beta": 1.10, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P4043", "position_snapshot_id": "P4043_20260323", "instrument_id": "INST_SVEABANK_FRN_2029", "benchmark_id": "BM_STIBOR_3M", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.74, "spread_beta": 0.35, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P5041", "position_snapshot_id": "P5041_20260323", "instrument_id": "INST_NAF_FRN_2029", "benchmark_id": "BM_STIBOR_3M", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.58, "spread_beta": 0.12, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P5042", "position_snapshot_id": "P5042_20260323", "instrument_id": "INST_SWED_GOV_2028", "benchmark_id": "BM_SEK_GOVT_5Y", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.40, "spread_beta": -0.18, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P6041", "position_snapshot_id": "P6041_20260323", "instrument_id": "INST_SWED_GOV_2028", "benchmark_id": "BM_SEK_GOVT_5Y", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.50, "spread_beta": -0.25, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_benchmark_relationship_id": "PBM_P6042", "position_snapshot_id": "P6042_20260323", "instrument_id": "INST_SEK_TBILL_2026", "benchmark_id": "BM_SEK_GOVT_5Y", "valuation_date": VALUATION_DATE, "sensitivity_weight": 0.20, "spread_beta": -0.15, "inserted_at": RUN_TS, "updated_at": RUN_TS},
+        {
+            "position_benchmark_relationship_id": "PBM_P1042",
+            "position_snapshot_id": "P1042_20260323",
+            "instrument_id": "INST_NORDBANK_FRN_2029",
+            "benchmark_id": "BM_STIBOR_3M",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.92,
+            "spread_beta": 1.20,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P1043",
+            "position_snapshot_id": "P1043_20260323",
+            "instrument_id": "INST_SVEABANK_FRN_2029",
+            "benchmark_id": "BM_STIBOR_3M",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.78,
+            "spread_beta": 0.40,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P2041",
+            "position_snapshot_id": "P2041_20260323",
+            "instrument_id": "INST_NORDBANK_FRN_2029",
+            "benchmark_id": "BM_STIBOR_3M",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.86,
+            "spread_beta": 1.10,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P2042",
+            "position_snapshot_id": "P2042_20260323",
+            "instrument_id": "INST_NAF_FRN_2029",
+            "benchmark_id": "BM_STIBOR_3M",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.60,
+            "spread_beta": 0.15,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P3041",
+            "position_snapshot_id": "P3041_20260323",
+            "instrument_id": "INST_NORDTREASURY_SECURED_2028",
+            "benchmark_id": "BM_STIBOR_3M",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.52,
+            "spread_beta": 0.30,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P3042",
+            "position_snapshot_id": "P3042_20260323",
+            "instrument_id": "INST_SWED_GOV_2028",
+            "benchmark_id": "BM_SEK_GOVT_5Y",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.45,
+            "spread_beta": -0.20,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P4041",
+            "position_snapshot_id": "P4041_20260323",
+            "instrument_id": "INST_NORDBANK_SUBNOTE_2031",
+            "benchmark_id": "BM_SEK_GOVT_5Y",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.68,
+            "spread_beta": 0.90,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P4042",
+            "position_snapshot_id": "P4042_20260323",
+            "instrument_id": "INST_NORDBANK_FRN_2029",
+            "benchmark_id": "BM_STIBOR_3M",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.81,
+            "spread_beta": 1.10,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P4043",
+            "position_snapshot_id": "P4043_20260323",
+            "instrument_id": "INST_SVEABANK_FRN_2029",
+            "benchmark_id": "BM_STIBOR_3M",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.74,
+            "spread_beta": 0.35,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P5041",
+            "position_snapshot_id": "P5041_20260323",
+            "instrument_id": "INST_NAF_FRN_2029",
+            "benchmark_id": "BM_STIBOR_3M",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.58,
+            "spread_beta": 0.12,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P5042",
+            "position_snapshot_id": "P5042_20260323",
+            "instrument_id": "INST_SWED_GOV_2028",
+            "benchmark_id": "BM_SEK_GOVT_5Y",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.40,
+            "spread_beta": -0.18,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P6041",
+            "position_snapshot_id": "P6041_20260323",
+            "instrument_id": "INST_SWED_GOV_2028",
+            "benchmark_id": "BM_SEK_GOVT_5Y",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.50,
+            "spread_beta": -0.25,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_benchmark_relationship_id": "PBM_P6042",
+            "position_snapshot_id": "P6042_20260323",
+            "instrument_id": "INST_SEK_TBILL_2026",
+            "benchmark_id": "BM_SEK_GOVT_5Y",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.20,
+            "spread_beta": -0.15,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
     ]
-    benchmark_link_by_position = {row["position_snapshot_id"]: row for row in bridge_position_benchmark}
+    benchmark_link_by_position = {
+        row["position_snapshot_id"]: row for row in bridge_position_benchmark
+    }
 
     bridge_position_hedge = [
-        {"position_hedge_relationship_id": "PHG_P2041", "position_snapshot_id": "P2041_20260323", "hedge_id": "HEDGE_IRS_07", "valuation_date": VALUATION_DATE, "hedge_ratio": 0.55, "hedge_effectiveness_pct": 0.78, "stressed_hedge_effectiveness_pct": 0.42, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_hedge_relationship_id": "PHG_P4041", "position_snapshot_id": "P4041_20260323", "hedge_id": "HEDGE_TRS_03", "valuation_date": VALUATION_DATE, "hedge_ratio": 0.40, "hedge_effectiveness_pct": 0.72, "stressed_hedge_effectiveness_pct": 0.50, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_hedge_relationship_id": "PHG_P4042", "position_snapshot_id": "P4042_20260323", "hedge_id": "HEDGE_CDS_02", "valuation_date": VALUATION_DATE, "hedge_ratio": 0.45, "hedge_effectiveness_pct": 0.70, "stressed_hedge_effectiveness_pct": 0.38, "inserted_at": RUN_TS, "updated_at": RUN_TS},
+        {
+            "position_hedge_relationship_id": "PHG_P2041",
+            "position_snapshot_id": "P2041_20260323",
+            "hedge_id": "HEDGE_IRS_07",
+            "valuation_date": VALUATION_DATE,
+            "hedge_ratio": 0.55,
+            "hedge_effectiveness_pct": 0.78,
+            "stressed_hedge_effectiveness_pct": 0.42,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_hedge_relationship_id": "PHG_P4041",
+            "position_snapshot_id": "P4041_20260323",
+            "hedge_id": "HEDGE_TRS_03",
+            "valuation_date": VALUATION_DATE,
+            "hedge_ratio": 0.40,
+            "hedge_effectiveness_pct": 0.72,
+            "stressed_hedge_effectiveness_pct": 0.50,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_hedge_relationship_id": "PHG_P4042",
+            "position_snapshot_id": "P4042_20260323",
+            "hedge_id": "HEDGE_CDS_02",
+            "valuation_date": VALUATION_DATE,
+            "hedge_ratio": 0.45,
+            "hedge_effectiveness_pct": 0.70,
+            "stressed_hedge_effectiveness_pct": 0.38,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
     ]
-    hedge_link_by_position = {row["position_snapshot_id"]: row for row in bridge_position_hedge}
+    hedge_link_by_position = {
+        row["position_snapshot_id"]: row for row in bridge_position_hedge
+    }
 
     bridge_position_collateral = [
-        {"position_collateral_relationship_id": "PCOL_P3041", "position_snapshot_id": "P3041_20260323", "collateral_id": "COLL_C221", "valuation_date": VALUATION_DATE, "allocated_collateral_value_amount": 18000000.0, "allocated_collateral_value_graph": 18000000.0, "effective_haircut_pct": 0.08, "wrong_way_risk_flag": True, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_collateral_relationship_id": "PCOL_P2042", "position_snapshot_id": "P2042_20260323", "collateral_id": "COLL_AGENCY_01", "valuation_date": VALUATION_DATE, "allocated_collateral_value_amount": 10000000.0, "allocated_collateral_value_graph": 10000000.0, "effective_haircut_pct": 0.03, "wrong_way_risk_flag": False, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"position_collateral_relationship_id": "PCOL_P2041", "position_snapshot_id": "P2041_20260323", "collateral_id": "COLL_GOV_01", "valuation_date": VALUATION_DATE, "allocated_collateral_value_amount": 6000000.0, "allocated_collateral_value_graph": 6000000.0, "effective_haircut_pct": 0.02, "wrong_way_risk_flag": False, "inserted_at": RUN_TS, "updated_at": RUN_TS},
+        {
+            "position_collateral_relationship_id": "PCOL_P3041",
+            "position_snapshot_id": "P3041_20260323",
+            "collateral_id": "COLL_C221",
+            "valuation_date": VALUATION_DATE,
+            "allocated_collateral_value_amount": 18000000.0,
+            "allocated_collateral_value_graph": 18000000.0,
+            "effective_haircut_pct": 0.08,
+            "wrong_way_risk_flag": True,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_collateral_relationship_id": "PCOL_P2042",
+            "position_snapshot_id": "P2042_20260323",
+            "collateral_id": "COLL_AGENCY_01",
+            "valuation_date": VALUATION_DATE,
+            "allocated_collateral_value_amount": 10000000.0,
+            "allocated_collateral_value_graph": 10000000.0,
+            "effective_haircut_pct": 0.03,
+            "wrong_way_risk_flag": False,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "position_collateral_relationship_id": "PCOL_P2041",
+            "position_snapshot_id": "P2041_20260323",
+            "collateral_id": "COLL_GOV_01",
+            "valuation_date": VALUATION_DATE,
+            "allocated_collateral_value_amount": 6000000.0,
+            "allocated_collateral_value_graph": 6000000.0,
+            "effective_haircut_pct": 0.02,
+            "wrong_way_risk_flag": False,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
     ]
-    collateral_link_by_position = {row["position_snapshot_id"]: row for row in bridge_position_collateral}
+    collateral_link_by_position = {
+        row["position_snapshot_id"]: row for row in bridge_position_collateral
+    }
 
     bridge_collateral_instrument = [
-        {"collateral_instrument_relationship_id": "COLL_INST_C221", "collateral_id": "COLL_C221", "instrument_id": "INST_NCF_COVERED_2030", "relationship_role_type": "BackedBy", "effective_from_ts": "2025-07-15T00:00:00Z", "effective_to_ts": "", "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"collateral_instrument_relationship_id": "COLL_INST_GOV", "collateral_id": "COLL_GOV_01", "instrument_id": "INST_SWED_GOV_2028", "relationship_role_type": "BackedBy", "effective_from_ts": "2024-01-01T00:00:00Z", "effective_to_ts": "", "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"collateral_instrument_relationship_id": "COLL_INST_AGENCY", "collateral_id": "COLL_AGENCY_01", "instrument_id": "INST_NAF_FRN_2029", "relationship_role_type": "BackedBy", "effective_from_ts": "2024-12-10T00:00:00Z", "effective_to_ts": "", "inserted_at": RUN_TS, "updated_at": RUN_TS},
+        {
+            "collateral_instrument_relationship_id": "COLL_INST_C221",
+            "collateral_id": "COLL_C221",
+            "instrument_id": "INST_NCF_COVERED_2030",
+            "relationship_role_type": "BackedBy",
+            "effective_from_ts": "2025-07-15T00:00:00Z",
+            "effective_to_ts": "",
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "collateral_instrument_relationship_id": "COLL_INST_GOV",
+            "collateral_id": "COLL_GOV_01",
+            "instrument_id": "INST_SWED_GOV_2028",
+            "relationship_role_type": "BackedBy",
+            "effective_from_ts": "2024-01-01T00:00:00Z",
+            "effective_to_ts": "",
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "collateral_instrument_relationship_id": "COLL_INST_AGENCY",
+            "collateral_id": "COLL_AGENCY_01",
+            "instrument_id": "INST_NAF_FRN_2029",
+            "relationship_role_type": "BackedBy",
+            "effective_from_ts": "2024-12-10T00:00:00Z",
+            "effective_to_ts": "",
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
     ]
 
     bridge_event_target = [
-        {"event_target_relationship_id": "EVT_TARGET_001", "corporate_event_id": "EVT_NORDBANK_RATING_WATCH", "target_object_type": "Issuer", "target_object_id": "ISS_NORDBANK", "impact_channel": "IssuerCredit", "effective_from_ts": PRE_EVENT_TS, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"event_target_relationship_id": "EVT_TARGET_002", "corporate_event_id": "EVT_NORDBANK_RATING_WATCH", "target_object_type": "Instrument", "target_object_id": SHOCKED_INSTRUMENT_ID, "impact_channel": "Pricing", "effective_from_ts": PRE_EVENT_TS, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"event_target_relationship_id": "EVT_TARGET_003", "corporate_event_id": "EVT_NORDBANK_SPREAD_SHOCK", "target_object_type": "Instrument", "target_object_id": SHOCKED_INSTRUMENT_ID, "impact_channel": "SpreadWidening", "effective_from_ts": POST_EVENT_TS, "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"event_target_relationship_id": "EVT_TARGET_004", "corporate_event_id": "EVT_NORDBANK_SPREAD_SHOCK", "target_object_type": "LegalEntity", "target_object_id": "LE_NCF", "impact_channel": "IssuerGroup", "effective_from_ts": POST_EVENT_TS, "inserted_at": RUN_TS, "updated_at": RUN_TS},
+        {
+            "event_target_relationship_id": "EVT_TARGET_001",
+            "corporate_event_id": "EVT_NORDBANK_RATING_WATCH",
+            "target_object_type": "Issuer",
+            "target_object_id": "ISS_NORDBANK",
+            "impact_channel": "IssuerCredit",
+            "effective_from_ts": PRE_EVENT_TS,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "event_target_relationship_id": "EVT_TARGET_002",
+            "corporate_event_id": "EVT_NORDBANK_RATING_WATCH",
+            "target_object_type": "Instrument",
+            "target_object_id": SHOCKED_INSTRUMENT_ID,
+            "impact_channel": "Pricing",
+            "effective_from_ts": PRE_EVENT_TS,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "event_target_relationship_id": "EVT_TARGET_003",
+            "corporate_event_id": "EVT_NORDBANK_SPREAD_SHOCK",
+            "target_object_type": "Instrument",
+            "target_object_id": SHOCKED_INSTRUMENT_ID,
+            "impact_channel": "SpreadWidening",
+            "effective_from_ts": POST_EVENT_TS,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "event_target_relationship_id": "EVT_TARGET_004",
+            "corporate_event_id": "EVT_NORDBANK_SPREAD_SHOCK",
+            "target_object_type": "LegalEntity",
+            "target_object_id": "LE_NCF",
+            "impact_channel": "IssuerGroup",
+            "effective_from_ts": POST_EVENT_TS,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
     ]
 
     bridge_counterparty_relationship = [
-        {"counterparty_relationship_id": "CPR_001", "from_legal_entity_id": "LE_NORDTREASURY", "to_legal_entity_id": "LE_NORDIC_CLEAR", "relationship_type": "HedgesWith", "exposure_direction": "Outbound", "netting_set_id": "NETTING_MAIN_01", "effective_from_ts": "2025-01-02T00:00:00Z", "effective_to_ts": "", "inserted_at": RUN_TS, "updated_at": RUN_TS},
-        {"counterparty_relationship_id": "CPR_002", "from_legal_entity_id": "LE_NORDBANK", "to_legal_entity_id": "LE_SVEABANK", "relationship_type": "CounterpartyTo", "exposure_direction": "BiDirectional", "netting_set_id": "NETTING_MAIN_02", "effective_from_ts": "2024-01-01T00:00:00Z", "effective_to_ts": "", "inserted_at": RUN_TS, "updated_at": RUN_TS},
+        {
+            "counterparty_relationship_id": "CPR_001",
+            "from_legal_entity_id": "LE_NORDTREASURY",
+            "to_legal_entity_id": "LE_NORDIC_CLEAR",
+            "relationship_type": "HedgesWith",
+            "exposure_direction": "Outbound",
+            "netting_set_id": "NETTING_MAIN_01",
+            "effective_from_ts": "2025-01-02T00:00:00Z",
+            "effective_to_ts": "",
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
+            "counterparty_relationship_id": "CPR_002",
+            "from_legal_entity_id": "LE_NORDBANK",
+            "to_legal_entity_id": "LE_SVEABANK",
+            "relationship_type": "CounterpartyTo",
+            "exposure_direction": "BiDirectional",
+            "netting_set_id": "NETTING_MAIN_02",
+            "effective_from_ts": "2024-01-01T00:00:00Z",
+            "effective_to_ts": "",
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
     ]
 
     fact_market_snapshot = []
     for instrument in dim_instrument:
         snap = market_specs[instrument["instrument_id"]]
-        benchmark_pre = 2.65 if instrument["benchmark_id"] == "BM_STIBOR_3M" else (3.12 if instrument["benchmark_id"] == "BM_EURIBOR_3M" else 1.85)
-        benchmark_post = 2.83 if instrument["benchmark_id"] == "BM_STIBOR_3M" else (3.16 if instrument["benchmark_id"] == "BM_EURIBOR_3M" else 1.77)
+        benchmark_pre = (
+            2.65
+            if instrument["benchmark_id"] == "BM_STIBOR_3M"
+            else (3.12 if instrument["benchmark_id"] == "BM_EURIBOR_3M" else 1.85)
+        )
+        benchmark_post = (
+            2.83
+            if instrument["benchmark_id"] == "BM_STIBOR_3M"
+            else (3.16 if instrument["benchmark_id"] == "BM_EURIBOR_3M" else 1.77)
+        )
         fact_market_snapshot.append(
             {
                 "market_snapshot_id": f"MS_{instrument['instrument_id']}_{VALUATION_DATE.replace('-', '')}",
@@ -1100,7 +1746,9 @@ def build_seed_data() -> dict[str, list[dict]]:
                 "currency_code": instrument["currency_code"],
                 "pre_shock_price": snap["pre_price"],
                 "post_shock_price": snap["post_price"],
-                "price_change_pct": round(((snap["post_price"] / snap["pre_price"]) - 1.0) * 100.0, 4),
+                "price_change_pct": round(
+                    ((snap["post_price"] / snap["pre_price"]) - 1.0) * 100.0, 4
+                ),
                 "spread_bps_pre": snap["spread_pre"],
                 "spread_bps_post": snap["spread_post"],
                 "spread_change_bps": snap["spread_post"] - snap["spread_pre"],
@@ -1245,7 +1893,9 @@ def build_seed_data() -> dict[str, list[dict]]:
             shock_fact_index += 1
 
     exposure_rows = []
-    portfolio_rollups: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    portfolio_rollups: dict[tuple[str, str], dict[str, float]] = defaultdict(
+        lambda: defaultdict(float)
+    )
     scenario_order = ["SCN_BASELINE", "SCN_SHOCKED", "SCN_MITIGATED"]
 
     for position in fact_position:
@@ -1266,7 +1916,9 @@ def build_seed_data() -> dict[str, list[dict]]:
             scenario = scenario_by_id[scenario_id]
             shift_bps = scenario["benchmark_curve_shift_bps"]
             spread_beta = benchmark_link["spread_beta"] if benchmark_link else 0.0
-            sensitivity_weight = benchmark_link["sensitivity_weight"] if benchmark_link else 0.0
+            sensitivity_weight = (
+                benchmark_link["sensitivity_weight"] if benchmark_link else 0.0
+            )
 
             if scenario_id == "SCN_BASELINE":
                 benchmark_effect = 0.0
@@ -1278,39 +1930,80 @@ def build_seed_data() -> dict[str, list[dict]]:
                 indirect_flag = False
                 breach_count = 0
             else:
-                benchmark_effect = money(pre_mv * sensitivity_weight * (shift_bps / 10000.0) * spread_beta * 0.55)
+                benchmark_effect = money(
+                    pre_mv
+                    * sensitivity_weight
+                    * (shift_bps / 10000.0)
+                    * spread_beta
+                    * 0.55
+                )
                 benchmark_effect = max(benchmark_effect, -250000.0)
 
                 hedge_offset = 0.0
                 if hedge_link:
                     effective_pct = hedge_link["stressed_hedge_effectiveness_pct"]
                     if scenario_id == "SCN_MITIGATED":
-                        effective_pct = min(hedge_link["hedge_effectiveness_pct"], effective_pct + 0.20)
-                    hedge_offset = money((direct_loss + max(benchmark_effect, 0.0)) * hedge_link["hedge_ratio"] * effective_pct)
+                        effective_pct = min(
+                            hedge_link["hedge_effectiveness_pct"], effective_pct + 0.20
+                        )
+                    hedge_offset = money(
+                        (direct_loss + max(benchmark_effect, 0.0))
+                        * hedge_link["hedge_ratio"]
+                        * effective_pct
+                    )
 
                 collateral_adjustment = 0.0
                 if collateral_link:
                     impairment_pct = scenario["collateral_impairment_pct"]
                     if collateral_link["wrong_way_risk_flag"]:
-                        collateral_adjustment = money(collateral_link["allocated_collateral_value_amount"] * impairment_pct)
+                        collateral_adjustment = money(
+                            collateral_link["allocated_collateral_value_amount"]
+                            * impairment_pct
+                        )
                     else:
-                        collateral_adjustment = money(collateral_link["allocated_collateral_value_amount"] * impairment_pct * 0.10)
+                        collateral_adjustment = money(
+                            collateral_link["allocated_collateral_value_amount"]
+                            * impairment_pct
+                            * 0.10
+                        )
 
-                direct_flag = instrument_id in {"INST_NORDBANK_FRN_2029", "INST_NORDBANK_SUBNOTE_2031"}
-                indirect_flag = (not direct_flag) and (collateral_adjustment > 0 or benchmark_effect > 0 or issuer_id in {"ISS_NCF", "ISS_NORDTREASURY"})
+                direct_flag = instrument_id in {
+                    "INST_NORDBANK_FRN_2029",
+                    "INST_NORDBANK_SUBNOTE_2031",
+                }
+                indirect_flag = (not direct_flag) and (
+                    collateral_adjustment > 0
+                    or benchmark_effect > 0
+                    or issuer_id in {"ISS_NCF", "ISS_NORDTREASURY"}
+                )
 
-                net_exposure = money(max(direct_loss + max(benchmark_effect, 0.0) - hedge_offset, 0.0))
-                stressed_exposure = money(max(net_exposure + max(collateral_adjustment, 0.0), 0.0))
-                if issuer_id == "ISS_NORDBANK" and portfolio_id == "PORT_NORDIC_INCOME_ALPHA":
+                net_exposure = money(
+                    max(direct_loss + max(benchmark_effect, 0.0) - hedge_offset, 0.0)
+                )
+                stressed_exposure = money(
+                    max(net_exposure + max(collateral_adjustment, 0.0), 0.0)
+                )
+                if (
+                    issuer_id == "ISS_NORDBANK"
+                    and portfolio_id == "PORT_NORDIC_INCOME_ALPHA"
+                ):
                     stressed_exposure = money(stressed_exposure * 1.03)
                 breach_count = 0
 
             liquidity_score = instrument_by_id[instrument_id]["liquidity_score"]
             concentration_ratio = {
-                "PORT_NORDIC_INCOME_ALPHA": 0.145 if issuer_id == "ISS_NORDBANK" else 0.062,
-                "PORT_TREASURY_LIQUIDITY": 0.089 if instrument_id == "INST_NORDBANK_FRN_2029" else 0.051,
-                "PORT_INSURANCE_GENERAL_ACCOUNT": 0.043 if instrument_id == "INST_NORDTREASURY_SECURED_2028" else 0.021,
-                "PORT_CLIENT_MANDATE_SE_01": 0.071 if issuer_id == "ISS_NORDBANK" else 0.033,
+                "PORT_NORDIC_INCOME_ALPHA": 0.145
+                if issuer_id == "ISS_NORDBANK"
+                else 0.062,
+                "PORT_TREASURY_LIQUIDITY": 0.089
+                if instrument_id == "INST_NORDBANK_FRN_2029"
+                else 0.051,
+                "PORT_INSURANCE_GENERAL_ACCOUNT": 0.043
+                if instrument_id == "INST_NORDTREASURY_SECURED_2028"
+                else 0.021,
+                "PORT_CLIENT_MANDATE_SE_01": 0.071
+                if issuer_id == "ISS_NORDBANK"
+                else 0.033,
                 "PORT_AGENCY_LIQUIDITY_BUFFER": 0.028,
                 "PORT_SOVEREIGN_SHORT_DURATION": 0.012,
             }[portfolio_id]
@@ -1323,7 +2016,9 @@ def build_seed_data() -> dict[str, list[dict]]:
                     "portfolio_id": portfolio_id,
                     "position_snapshot_id": position_id,
                     "issuer_id": issuer_id,
-                    "benchmark_id": benchmark_link["benchmark_id"] if benchmark_link else "",
+                    "benchmark_id": benchmark_link["benchmark_id"]
+                    if benchmark_link
+                    else "",
                     "gross_exposure_amount": pre_mv,
                     "net_exposure_amount": net_exposure,
                     "hedge_offset_amount": hedge_offset,
@@ -1344,28 +2039,68 @@ def build_seed_data() -> dict[str, list[dict]]:
             portfolio_rollups[(scenario_id, portfolio_id)]["gross"] += pre_mv
             portfolio_rollups[(scenario_id, portfolio_id)]["net"] += net_exposure
             portfolio_rollups[(scenario_id, portfolio_id)]["hedge"] += hedge_offset
-            portfolio_rollups[(scenario_id, portfolio_id)]["collateral"] += collateral_adjustment
-            portfolio_rollups[(scenario_id, portfolio_id)]["benchmark"] += money(benchmark_effect)
-            portfolio_rollups[(scenario_id, portfolio_id)]["stressed"] += stressed_exposure
-            portfolio_rollups[(scenario_id, portfolio_id)]["direct_count"] += 1 if direct_flag and stressed_exposure > 0 else 0
-            portfolio_rollups[(scenario_id, portfolio_id)]["indirect_count"] += 1 if indirect_flag and stressed_exposure > 0 else 0
+            portfolio_rollups[(scenario_id, portfolio_id)]["collateral"] += (
+                collateral_adjustment
+            )
+            portfolio_rollups[(scenario_id, portfolio_id)]["benchmark"] += money(
+                benchmark_effect
+            )
+            portfolio_rollups[(scenario_id, portfolio_id)]["stressed"] += (
+                stressed_exposure
+            )
+            portfolio_rollups[(scenario_id, portfolio_id)]["direct_count"] += (
+                1 if direct_flag and stressed_exposure > 0 else 0
+            )
+            portfolio_rollups[(scenario_id, portfolio_id)]["indirect_count"] += (
+                1 if indirect_flag and stressed_exposure > 0 else 0
+            )
 
     fact_exposure_snapshot = exposure_rows
 
     breach_rules = {
-        "PORT_NORDIC_INCOME_ALPHA": ("LIM_ISSUER_CONCENTRATION_ALPHA", "Issuer concentration", 6500000.0, 0.12, "Escalate to CRO before 09:30 committee"),
-        "PORT_TREASURY_LIQUIDITY": ("LIM_TREASURY_LIQUIDITY", "Liquidity stress", 4000000.0, 0.08, "Review collateral and liquidity buffer before 09:45"),
-        "PORT_CLIENT_MANDATE_SE_01": ("LIM_CLIENT_STRESS_LOSS", "Stress loss", 1800000.0, 0.065, "PM to review hedge and rebalance before 10:00"),
+        "PORT_NORDIC_INCOME_ALPHA": (
+            "LIM_ISSUER_CONCENTRATION_ALPHA",
+            "Issuer concentration",
+            6500000.0,
+            0.12,
+            "Escalate to CRO before 09:30 committee",
+        ),
+        "PORT_TREASURY_LIQUIDITY": (
+            "LIM_TREASURY_LIQUIDITY",
+            "Liquidity stress",
+            4000000.0,
+            0.08,
+            "Review collateral and liquidity buffer before 09:45",
+        ),
+        "PORT_CLIENT_MANDATE_SE_01": (
+            "LIM_CLIENT_STRESS_LOSS",
+            "Stress loss",
+            1800000.0,
+            0.065,
+            "PM to review hedge and rebalance before 10:00",
+        ),
     }
 
     fact_limit_breach = []
     breach_index = 1
     for scenario_id in ["SCN_SHOCKED", "SCN_MITIGATED"]:
-        for portfolio_id, (limit_id, measure_name, threshold_amount, threshold_ratio, review_action) in breach_rules.items():
+        for portfolio_id, (
+            limit_id,
+            measure_name,
+            threshold_amount,
+            threshold_ratio,
+            review_action,
+        ) in breach_rules.items():
             stressed = money(portfolio_rollups[(scenario_id, portfolio_id)]["stressed"])
             gross = portfolio_rollups[(scenario_id, portfolio_id)]["gross"]
             ratio = round(stressed / gross, 6) if gross else 0.0
-            should_emit = stressed > threshold_amount or (scenario_id == "SCN_SHOCKED" and portfolio_id == "PORT_TREASURY_LIQUIDITY")
+            # NOTE: Treasury breach is forced in the shocked scenario so the demo
+            # narrative always includes a Treasury limit exceedance regardless of
+            # whether the stressed amount exceeds the configured threshold.
+            should_emit = stressed > threshold_amount or (
+                scenario_id == "SCN_SHOCKED"
+                and portfolio_id == "PORT_TREASURY_LIQUIDITY"
+            )
             if not should_emit:
                 continue
             fact_limit_breach.append(
@@ -1380,7 +2115,9 @@ def build_seed_data() -> dict[str, list[dict]]:
                     "threshold_amount": threshold_amount,
                     "measured_ratio": ratio,
                     "threshold_ratio": threshold_ratio,
-                    "breach_severity": "High" if ratio > threshold_ratio * 1.15 else "Medium",
+                    "breach_severity": "High"
+                    if ratio > threshold_ratio * 1.15
+                    else "Medium",
                     "review_action": review_action,
                     "inserted_at": RUN_TS,
                     "updated_at": RUN_TS,
@@ -1860,7 +2597,9 @@ def build_seed_data() -> dict[str, list[dict]]:
 def main() -> None:
     assets = build_seed_data()
     csv_assets = {name: rows for name, rows in assets.items() if name.endswith(".csv")}
-    parquet_assets = {name: rows for name, rows in assets.items() if name.endswith(".parquet")}
+    parquet_assets = {
+        name: rows for name, rows in assets.items() if name.endswith(".parquet")
+    }
 
     for filename, rows in csv_assets.items():
         write_csv(filename, rows)
