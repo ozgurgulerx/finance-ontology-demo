@@ -40,8 +40,17 @@ Response:
 
 - switch to the report path storyboard
 - use the graph only as backstage proof
+- or use the standalone UI graph by launching [run_demo_ui.sh](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/scripts/run_demo_ui.sh) and opening `/ui/`
 
 ## Report
+
+### Report shell creation via API fails
+
+Response:
+
+- Fabric returns `MissingDefinition` for bare `Report` item creation
+- create `bank_ontology_control_room` in the Power BI or Fabric UI unless a real report definition package is available
+- use [page_binding_matrix.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/reports/page_binding_matrix.md) and [bookmark_plan.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/reports/bookmark_plan.md) to assemble the pages manually
 
 ### Hero metric disagrees with drill-through
 
@@ -68,9 +77,40 @@ Response:
 - use only the locked prompts
 - confirm the ontology and warehouse sources are both attached
 
+### Foundry says `Could not find data source with workspace ID ... and artifact ID ...`
+
+Response:
+
+- the Foundry Fabric connection is stale
+- inspect the connection secrets for `fabric_dataagent_5bb8a1`
+- confirm the hidden keys point to:
+  - workspace `fc271363-e244-42cf-a569-4517ddf4772e`
+  - artifact `2b72d096-2dda-4686-aa79-f71aeacb5c16`
+- rerun [validate_foundry_fabric_tool.py](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/scripts/validate_foundry_fabric_tool.py)
+
 ### Foundry is too slow
 
 Response:
 
 - use Fabric Data Agent live
 - show the prepared Foundry screenshot as a backup
+- expect roughly `40-50` seconds for a healthy end-to-end Foundry Fabric-tool call
+
+## Standalone UI
+
+### The local UI does not open
+
+Checks:
+
+- run `./scripts/run_demo_ui.sh`
+- open `http://localhost:8123/ui/`
+- if port `8123` is already used by another local service, pass a different port such as `./scripts/run_demo_ui.sh 8131`
+- do not use a plain static server for the primary demo now; the live investigation flow needs the local orchestrator API
+
+### The UI graph is too dense
+
+Response:
+
+- open `Path Explorer`
+- switch graph focus to `Indirect Collateral Path`
+- keep the featured storyboard visible beside the graph

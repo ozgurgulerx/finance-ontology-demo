@@ -85,7 +85,7 @@ Open `Credit Shock Copilot`.
 
 Ask:
 
-- `Give me the CRO briefing for this shock`
+- `Give me the CRO briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.`
 
 Then ask:
 

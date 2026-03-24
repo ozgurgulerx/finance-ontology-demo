@@ -1,5 +1,14 @@
 # Control Room Visual Spec
 
+Supporting build assets:
+
+- [page_binding_matrix.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/reports/page_binding_matrix.md)
+- [bookmark_plan.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/reports/bookmark_plan.md)
+- [report_build_checklist.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/reports/report_build_checklist.md)
+- [live_demo_snapshot.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/reports/live_demo_snapshot.md)
+- [network_visual_spec.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/reports/network_visual_spec.md)
+- [deneb_featured_graph_spec.json](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/reports/deneb_featured_graph_spec.json)
+
 ## Page 1 - Shock Command Center
 
 Headline:
@@ -23,6 +32,7 @@ Required visuals:
 
 Required visuals:
 
+- featured network graph in the report UI
 - ranked path table
 - featured path storyboard for `Insurance_General_Account`
 - short narrative pane

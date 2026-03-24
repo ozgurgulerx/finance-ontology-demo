@@ -1,0 +1,304 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Fixed-layout featured blast-radius graph for the NordBank credit shock demo.",
+  "width": 1280,
+  "height": 560,
+  "padding": 20,
+  "background": "#F4F1EA",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "nodes",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.row_type === 'node'"
+        },
+        {
+          "type": "formula",
+          "as": "symbol_size",
+          "expr": "datum.node_radius * datum.node_radius * 18"
+        }
+      ]
+    },
+    {
+      "name": "edges",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.row_type === 'edge'"
+        }
+      ]
+    },
+    {
+      "name": "edgeLabels",
+      "source": "edges",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "mid_x",
+          "expr": "(datum.source_x_pos + datum.target_x_pos) / 2"
+        },
+        {
+          "type": "formula",
+          "as": "mid_y",
+          "expr": "(datum.source_y_pos + datum.target_y_pos) / 2"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "color",
+      "type": "ordinal",
+      "domain": [
+        "shocked",
+        "direct",
+        "benchmark",
+        "hedge",
+        "indirect",
+        "collateral"
+      ],
+      "range": [
+        "#B42318",
+        "#C84C2A",
+        "#C2912A",
+        "#1F7A8C",
+        "#7A5CBE",
+        "#8C4F66"
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "from": {
+        "data": "edges"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "field": "source_x_pos"
+          },
+          "y": {
+            "field": "source_y_pos"
+          },
+          "x2": {
+            "field": "target_x_pos"
+          },
+          "y2": {
+            "field": "target_y_pos"
+          },
+          "stroke": {
+            "scale": "color",
+            "field": "edge_group"
+          },
+          "strokeWidth": {
+            "field": "edge_weight"
+          },
+          "opacity": {
+            "value": 0.72
+          },
+          "strokeCap": {
+            "value": "round"
+          },
+          "strokeDash": {
+            "signal": "datum.line_style === 'dashed' ? [8, 6] : [1, 0]"
+          },
+          "tooltip": {
+            "signal": "{title: datum.relationship_label, detail: datum.tooltip_text}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "edgeLabels"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "field": "mid_x"
+          },
+          "y": {
+            "field": "mid_y"
+          },
+          "text": {
+            "field": "relationship_label"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fill": {
+            "value": "#5D6A75"
+          },
+          "background": {
+            "value": "#F4F1EA"
+          },
+          "opacity": {
+            "value": 0.95
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "nodes"
+      },
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "datum.spotlight_flag === true"
+        }
+      ],
+      "encode": {
+        "enter": {
+          "x": {
+            "field": "x_pos"
+          },
+          "y": {
+            "field": "y_pos"
+          },
+          "size": {
+            "signal": "datum.symbol_size * 1.7"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "fill": {
+            "scale": "color",
+            "field": "color_role"
+          },
+          "opacity": {
+            "value": 0.12
+          },
+          "stroke": {
+            "value": null
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "nodes"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "field": "x_pos"
+          },
+          "y": {
+            "field": "y_pos"
+          },
+          "size": {
+            "field": "symbol_size"
+          },
+          "shape": {
+            "value": "circle"
+          },
+          "fill": {
+            "scale": "color",
+            "field": "color_role"
+          },
+          "stroke": {
+            "value": "#FFFDFC"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "tooltip": {
+            "signal": "{title: datum.display_label, metric: datum.metric_text, detail: datum.tooltip_text}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "nodes"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "field": "x_pos"
+          },
+          "y": {
+            "signal": "datum.y_pos - datum.node_radius - 10"
+          },
+          "text": {
+            "field": "display_label"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "bottom"
+          },
+          "font": {
+            "value": "Segoe UI Semibold"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fill": {
+            "value": "#17222E"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "nodes"
+      },
+      "encode": {
+        "enter": {
+          "x": {
+            "field": "x_pos"
+          },
+          "y": {
+            "signal": "datum.y_pos + datum.node_radius + 14"
+          },
+          "text": {
+            "field": "metric_text"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "top"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fill": {
+            "value": "#5D6A75"
+          }
+        }
+      }
+    }
+  ]
+}

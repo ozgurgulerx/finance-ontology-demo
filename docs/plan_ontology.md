@@ -607,7 +607,7 @@ Locked action outcomes:
 Locked Foundry scene:
 
 - agent: `Credit Shock Copilot`
-- first prompt: `Give me the CRO briefing for this shock`
+- first prompt: `Give me the CRO briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.`
 - follow-up prompt: `Why is Insurance_General_Account impacted if it does not directly hold the shocked bond?`
 - required answer format: `What changed | Why it propagated | Owner action now`
 
@@ -1030,8 +1030,8 @@ The stage-safe agent policy must reflect current product limits.
 - safe-control comparison
 - “why is this similar portfolio not impacted?”
 - `give me the CRO briefing for this shock`
-- `give me the treasury briefing for this shock`
-- `give me the PM briefing for this shock`
+- `Give me the treasury briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.`
+- `Give me the PM briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.`
 - `Why did Insurance_General_Account move into review if it does not directly hold NordBank AB 2029 Senior FRN?`
 
 ### Output
@@ -1200,7 +1200,7 @@ Expected outcomes:
 
 Run these exact prompts through `Credit Shock Copilot`:
 
-- `Give me the CRO briefing for this shock`
+- `Give me the CRO briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.`
 - `Why is Insurance_General_Account impacted if it does not directly hold the shocked bond?`
 
 Expected outcomes:

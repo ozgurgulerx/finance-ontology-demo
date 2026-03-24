@@ -19,6 +19,20 @@ Rules:
 - keep outputs concise and role-oriented
 - do not depend on multi-agent orchestration
 
+## Live Connection
+
+- Project connection name: `fabric_dataagent_5bb8a1`
+- Project connection type: `fabric_dataagent_preview`
+- Live Fabric workspace: `fc271363-e244-42cf-a569-4517ddf4772e`
+- Live published Data Agent artifact: `2b72d096-2dda-4686-aa79-f71aeacb5c16`
+
+The connection keeps those IDs as hidden custom keys:
+
+- `workspace-id`
+- `artifact-id`
+
+If Foundry still points to an older workspace or artifact, tool calls fail even when Fabric itself is healthy.
+
 ## Stage Scene
 
 Visible sequence:
@@ -31,9 +45,9 @@ Visible sequence:
 
 ## Required starter prompts
 
-- `Give me the CRO briefing for this shock`
-- `Give me the treasury briefing for this shock`
-- `Give me the PM briefing for this shock`
+- `Give me the CRO briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.`
+- `Give me the treasury briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.`
+- `Give me the PM briefing for the NordBank AB 2029 Senior FRN shock on 2026-03-23. Use the sections What changed, Why it propagated, and Owner action now.`
 
 Required follow-up:
 
@@ -69,8 +83,27 @@ Before the live demo:
 - confirm the Fabric Data Agent endpoint is published
 - confirm the Foundry agent can call the Fabric endpoint
 - run the locked CRO prompt
+- prefer the explicit scenario form, not `this shock`, to keep Foundry grounded on the seeded demo state
 - run the `Insurance_General_Account` follow-up
 - verify the answers remain grounded in the Fabric scenario
+- verify the returned Fabric citation URL contains `/groups/fc271363-e244-42cf-a569-4517ddf4772e/aiskills/2b72d096-2dda-4686-aa79-f71aeacb5c16/`
+
+## Repro Command
+
+Run:
+
+```bash
+export FOUNDRY_PROJECT_ENDPOINT="https://<your-resource>.services.ai.azure.com/api/projects/<your-project>"
+export FABRIC_PROJECT_CONNECTION_ID="/subscriptions/<sub>/resourceGroups/<rg>/providers/Microsoft.CognitiveServices/accounts/<account>/projects/<project>/connections/fabric_dataagent_5bb8a1"
+python3 scripts/validate_foundry_fabric_tool.py
+```
+
+Expected:
+
+- response status `completed`
+- Fabric tool call status `completed`
+- a Fabric `data_agent_url` pointing at the published `bank_ontology_agent`
+- total runtime roughly `40-60` seconds per prompt
 
 ## Failure Handling
 
@@ -79,6 +112,12 @@ If the Foundry response is generic:
 - restart the chat
 - rerun only the locked prompts
 - fall back to the Fabric Data Agent live view if needed
+
+If Foundry returns `Could not find data source with workspace ID ... and artifact ID ...`:
+
+- inspect the project connection secrets
+- confirm the hidden `workspace-id` and `artifact-id` point to the live published Data Agent
+- recreate or patch the connection before the next rehearsal
 
 If latency is too high for stage use:
 

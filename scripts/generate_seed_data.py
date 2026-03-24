@@ -1437,6 +1437,17 @@ def build_seed_data() -> dict[str, list[dict]]:
             "updated_at": RUN_TS,
         },
         {
+            "position_benchmark_relationship_id": "PBM_P2043",
+            "position_snapshot_id": "P2043_20260323",
+            "instrument_id": "INST_SWED_GOV_2028",
+            "benchmark_id": "BM_SEK_GOVT_5Y",
+            "valuation_date": VALUATION_DATE,
+            "sensitivity_weight": 0.42,
+            "spread_beta": -0.22,
+            "inserted_at": RUN_TS,
+            "updated_at": RUN_TS,
+        },
+        {
             "position_benchmark_relationship_id": "PBM_P3041",
             "position_snapshot_id": "P3041_20260323",
             "instrument_id": "INST_NORDTREASURY_SECURED_2028",

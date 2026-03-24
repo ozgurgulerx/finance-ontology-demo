@@ -1,0 +1,19 @@
+{
+  "name": "Bank Ontology Control Room",
+  "background": "#F4F1EA",
+  "foreground": "#17222E",
+  "tableAccent": "#B42318",
+  "good": "#147A5B",
+  "neutral": "#4A6A7F",
+  "bad": "#B42318",
+  "dataColors": [
+    "#B42318",
+    "#7A5CBE",
+    "#1F7A8C",
+    "#8C4F66",
+    "#C2912A",
+    "#2E6F95",
+    "#4A6A7F",
+    "#147A5B"
+  ]
+}

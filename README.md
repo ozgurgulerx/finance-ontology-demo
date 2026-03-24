@@ -46,6 +46,26 @@ Review the generated metadata:
 - [fact_shock_impact.csv](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/data/seed/fact_shock_impact.csv)
 - [graph_export_validation.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/graph_exports/graph_export_validation.md)
 
+Run the standalone investigation console:
+
+```bash
+DEMO_LIVE_MODE=hybrid ./scripts/run_demo_ui.sh
+```
+
+Then open:
+
+```text
+http://localhost:8123/ui/#home::baseline
+```
+
+The primary demo surface is now the standalone `Shock Investigation Console`:
+
+- left column: business impact and owner alarm
+- center column: staged graph propagation
+- right column: live trace rail and evidence console
+
+The old page pills remain as secondary drill-downs.
+
 ## Key Documents
 
 - architecture: [architecture.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/architecture.md)
@@ -54,6 +74,8 @@ Review the generated metadata:
 - Foundry integration: [foundry_integration.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/foundry_integration.md)
 - visual direction: [visual_design.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/visual_design.md)
 - live demo script: [demo_script.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/demo_script.md)
+- live runtime progression: [demo_live.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/demo_live.md)
+- investigation console architecture: [investigation_console_architecture.md](/Users/ozgurguler/Developer/Projects/finance-ontology-demo/docs/investigation_console_architecture.md)
 
 ## SQL Artifacts
 
