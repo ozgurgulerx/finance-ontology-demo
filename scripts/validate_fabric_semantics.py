@@ -11,7 +11,7 @@ SCRIPT_DIR = pathlib.Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from publish_fabric_semantics import get_definition_parts, get_token
+from publish_fabric_semantics import get_definition_parts, get_token  # noqa: E402
 
 
 WORKSPACE_ID = "fc271363-e244-42cf-a569-4517ddf4772e"

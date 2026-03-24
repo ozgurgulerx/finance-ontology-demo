@@ -797,10 +797,21 @@ return row
 - [x] New test fails without fix, passes with fix
 - [x] No unrelated behavior changes
 
-## Fix Summary
+## Deferred Bugs
 
-- Bugs fixed: 18 / 19
-- Bugs deferred: 1 (BUG-040, approval-gated semantic change in `sql/views_blast_radius.sql`)
-- Tests added: 15
-- Test suite status: PASSING (19 tests: `python3 -m unittest discover -s tests`)
-- Files modified: `scripts/load_lakehouse_tables.py`, `scripts/publish_fabric_semantics.py`, `scripts/validate_fabric_semantics.py`, `tests/test_fabric_helper_scripts.py`
+| Bug     | Severity | Reason                                                                            |
+| ------- | -------- | --------------------------------------------------------------------------------- |
+| BUG-024 | MEDIUM   | Intentional demo calibration; hardcoded Treasury breach override is by design     |
+| BUG-040 | MEDIUM   | Partial fix (SUM->MAX). Full recomputation changes view semantics, needs approval |
+| BUG-055 | MEDIUM   | Safe controls panel is static explainer content by demo design                    |
+| BUG-059 | MEDIUM   | Stale generated artifact; regeneration requires live Fabric workspace             |
+
+## Fix Summary (Referee-Authoritative)
+
+- **Final confirmed bug count: 57** (4 HIGH + 13 MEDIUM + 40 LOW)
+- **Bugs fixed: 25** (4 HIGH + 9 MEDIUM + 12 LOW)
+- **Bugs deferred: 4** (all MEDIUM, justified above)
+- **Remaining LOW: 28** (latent edge cases, design choices, theoretical concerns)
+- **Tests: 25 passing** (`python3 -m pytest tests/ -v`)
+- **Test suite status: PASSING**
+- Files modified: `scripts/load_lakehouse_tables.py`, `scripts/publish_fabric_semantics.py`, `scripts/validate_fabric_semantics.py`, `scripts/validate_foundry_fabric_tool.py`, `scripts/demo_live_probe.py`, `scripts/generate_seed_data.py`, `sql/views_blast_radius.sql`, `.gitignore`, `ui/app.js`, `tests/test_fabric_helper_scripts.py`

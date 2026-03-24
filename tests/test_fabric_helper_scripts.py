@@ -376,7 +376,11 @@ class DemoLiveProbeTests2(unittest.TestCase):
     def test_foundry_model_default_is_valid(self):
         source = (SCRIPTS_DIR / "demo_live_probe.py").read_text(encoding="utf-8")
         self.assertNotIn('default="gpt-5-mini"', source)
-        self.assertIn('default="gpt-4.1-mini"', source)
+        # gpt-5.4-nano is the project target; gpt-4.1-mini is acceptable fallback
+        self.assertTrue(
+            'default="gpt-5.4-nano"' in source or 'default="gpt-4.1-mini"' in source,
+            "Model default must be gpt-5.4-nano or gpt-4.1-mini, not gpt-5-mini",
+        )
 
     def test_screen_data_defines_scenario_id_before_use(self):
         source = (SCRIPTS_DIR / "demo_live_probe.py").read_text(encoding="utf-8")

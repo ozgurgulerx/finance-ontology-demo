@@ -48,7 +48,7 @@ def parse_args() -> argparse.Namespace:
 
     foundry = subparsers.add_parser("foundry-prompt")
     foundry.add_argument("--prompt", required=True)
-    foundry.add_argument("--model", default="gpt-4.1-mini")
+    foundry.add_argument("--model", default="gpt-5.4-nano")
     foundry.add_argument("--timeout", type=int, default=120)
     foundry.add_argument("--project-endpoint", default=PROJECT_ENDPOINT or None)
     foundry.add_argument(
