@@ -1,0 +1,17 @@
+Credit Shock Copilot starter prompts
+
+Give me the CRO briefing for this shock.
+Give me the treasury briefing for this shock.
+Give me the PM briefing for this shock.
+
+Follow-up prompts
+
+Why is Insurance_General_Account impacted if it does not directly hold the shocked bond?
+Why is Agency_Liquidity_Buffer still safe?
+Which portfolios need immediate review and who owns the action?
+
+Expected answer shape
+
+What changed
+Why it propagated
+Owner action now

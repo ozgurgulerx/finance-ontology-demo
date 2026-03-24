@@ -1,0 +1,8 @@
+Implementation notes
+
+- The repo uses deterministic generated seeds from scripts/generate_seed_data.py.
+- The locked scenario is NordBank AB credit shock day.
+- The graph bundle includes collateral-instrument edges so the featured indirect path is traversable.
+- The Warehouse hero metric should come from demo_metadata_view, not from recomputed report text.
+- The primary explainability surface is report path views, with Graph as supporting proof only.
+- Foundry should stay on one named agent: Credit Shock Copilot.
